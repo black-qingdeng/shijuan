@@ -931,7 +931,7 @@ body{background:radial-gradient(130% 52% at 50% -8%,var(--glow),#0000 62%) no-re
 
 <script>
 let SAFE=false;try{const n=+(localStorage.getItem('shijuan.bootFail')||0);SAFE=n>=2;localStorage.setItem('shijuan.bootFail',String(n+1));setTimeout(()=>{try{localStorage.setItem('shijuan.bootFail','0')}catch(e){}},12000)}catch(e){}
-const BUILD='12-15 11:44:24';
+const BUILD='12-22 07:49:26';
 const ERRS=[];function reportErr(e){if(e==null)return;const m=String(e.message||e.reason&&e.reason.message||e.reason||e).slice(0,160);if(!m||m==='undefined'||m==='[object Object]')return;console.error(e);if(ERRS.includes(m))return;ERRS.push(m);const v=document.getElementById('verLine');if(v)v.dataset.err='出错：'+ERRS.join('；');try{verLine()}catch(x){}}
 addEventListener('error',e=>reportErr(e.error||e.message));addEventListener('unhandledrejection',e=>reportErr(e.reason));
 function verLine(){const v=document.getElementById('verLine');if(!v)return;v.textContent=(window.SHIJUAN_NATIVE?'青灯 App':window.SHIJUAN_STANDALONE?'青灯独立版':window.claude?'青灯 · Claude 版':'青灯网页版')+' · 版本 '+BUILD+(v.dataset.err?' · '+v.dataset.err:'')}
@@ -2419,8 +2419,8 @@ const cleanOcr=t=>String(t||'').replace(/\s+/g,' ').replace(/([⺀-鿿＀-￯　
  .replace(/([一-鿿]) ?([,!?;:)]) ?/g,(x,a,b)=>a+FW[b]).replace(/ ?([,!?;:(]) ?([一-鿿])/g,(x,a,b)=>FW[a]+b).trim();
 const ocrLang=t=>{const cjk=(t.match(/[一-鿿]/g)||[]).length,lat=(t.match(/[A-Za-z]/g)||[]).length;return !cjk&&lat>200?'eng':tradish(t)?'chi_tra':'chi_sim'};
 async function runOcr(pdf,list,src,langs){const base=new URL('vendor/tesseract/',location.href).href;
- IMP.stop=false;$('#busyStop').hidden=false;busy(true,window.webkit?.messageHandlers?.shijuan?'正在准备文字识别…':'正在准备文字识别（第一次要下载约 6 MB 的识别组件）…');
- const NAT=window.webkit?.messageHandlers?.shijuan;if(!NAT)await loadScript(base+'tesseract.min.js');let wl=null;try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
+ IMP.stop=false;$('#busyStop').hidden=false;busy(true,window.webkit?.messageHandlers?.shijuan&&!window.SHIJUAN_ANDROID?'正在准备文字识别…':'正在准备文字识别（第一次要下载约 6 MB 的识别组件）…');
+ const NAT=!window.SHIJUAN_ANDROID&&window.webkit?.messageHandlers?.shijuan;if(!NAT)await loadScript(base+'tesseract.min.js');let wl=null;try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
  let worker=null,done=0;const t0=Date.now();let fresh=0;
  try{if(!NAT)worker=await Tesseract.createWorker(langs.split('+'),1,{workerPath:base+'worker.min.js',corePath:base+'core',langPath:base+'lang',logger:()=>{}});
   for(const p of list){if(IMP.stop)break;const key=`ocr2|${langs}|${src.key||src.id}|${p.idx}`;let rec=await trGet(key).catch(()=>null);
@@ -3349,7 +3349,7 @@ $('#ySave').onclick=()=>yCanvas&&yCanvas.toBlob(b=>saveFile(`青灯年度回顾-
 async function saveFile(name,blob){try{if(DESK?.fs&&await libReady(true)){const p=LIB+'/'+name;await DESK.fs.writeFile(p,new Uint8Array(await blob.arrayBuffer()));toast(`已存到「拾卷书库」`,'打开',()=>DESK.shell.openPath(p).catch(()=>{}));return}
  const dl=window.claude?.use?await claude.use('downloads').catch(()=>null):null;if(dl){await dl.save({filename:name,data:blob});toast('已保存');return}
  if(window.claude){toast('这里存不了文件，请在电脑上的青灯里保存');return}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000);toast(window.SHIJUAN_NATIVE?'选一个地方存放，比如「存储到“文件”」':'已存进下载文件夹')}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000);toast(window.SHIJUAN_ANDROID?'选一个地方存放':window.SHIJUAN_NATIVE?'选一个地方存放，比如「存储到“文件”」':'已存进下载文件夹')}
  catch(e){if(e?.code!=='declined')toast('没存成：'+(e?.message||e?.code||''))}}
 
 /* App 里从“文件”、微信等“用青灯打开”的书，由原生代码放进收件箱，这里取来收下 */
