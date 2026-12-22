@@ -931,7 +931,7 @@ body{background:radial-gradient(130% 52% at 50% -8%,var(--glow),#0000 62%) no-re
 
 <script>
 let SAFE=false;try{const n=+(localStorage.getItem('shijuan.bootFail')||0);SAFE=n>=2;localStorage.setItem('shijuan.bootFail',String(n+1));setTimeout(()=>{try{localStorage.setItem('shijuan.bootFail','0')}catch(e){}},12000)}catch(e){}
-const BUILD='12-22 07:49:26';
+const BUILD='12-22 12:11:14';
 const ERRS=[];function reportErr(e){if(e==null)return;const m=String(e.message||e.reason&&e.reason.message||e.reason||e).slice(0,160);if(!m||m==='undefined'||m==='[object Object]')return;console.error(e);if(ERRS.includes(m))return;ERRS.push(m);const v=document.getElementById('verLine');if(v)v.dataset.err='出错：'+ERRS.join('；');try{verLine()}catch(x){}}
 addEventListener('error',e=>reportErr(e.error||e.message));addEventListener('unhandledrejection',e=>reportErr(e.reason));
 function verLine(){const v=document.getElementById('verLine');if(!v)return;v.textContent=(window.SHIJUAN_NATIVE?'青灯 App':window.SHIJUAN_STANDALONE?'青灯独立版':window.claude?'青灯 · Claude 版':'青灯网页版')+' · 版本 '+BUILD+(v.dataset.err?' · '+v.dataset.err:'')}
@@ -2549,6 +2549,11 @@ function wsClean(html){const d=new DOMParser().parseFromString(html,'text/html')
  d.querySelectorAll('.ws-noexport,.mw-editsection,#headerContainer,#headertemplate,.wst-header,.header_notes,.licenseContainer,.wst-license,.ambox,.noprint,sup.reference,.references,.mw-references-wrap,.navbox,.wst-navbox,.mw-empty-elt,style,script,link,table.metadata').forEach(e=>e.remove());
  return d.body.innerHTML.replace(/<(\/?)h[12]\b/gi,'<$1h3')}
 const wsT=href=>{try{return decodeURIComponent(String(href).slice(6).split('#')[0]).replace(/_/g,' ')}catch(e){return''}};
+/* 作者：页头里链到「Author:魯迅」的那个名字（页头的说明文字里提到的人不算）；页头没有时，全页只链到一位作者才算 */
+function wsAuthorOf(html){const d=new DOMParser().parseFromString(html,'text/html');const AU=/^(Author|作者)[:：]/i;
+ const names=(root,head)=>[...new Set([...root.querySelectorAll('a[href^="/wiki/"]')].filter(a=>!head||!a.closest('.header_notes,[class*="notes"]')&&(a.closest('p,div,td,span')?.textContent||'').replace(/\s+/g,'').length<=80).map(a=>wsT(a.getAttribute('href'))).filter(t=>AU.test(t)).map(t=>t.replace(AU,'').trim()).filter(Boolean))];
+ const hd=d.querySelector('#headerContainer,#headertemplate,.wst-header');const h=hd?names(hd,1):[];if(h.length)return h.join('、');
+ const all=names(d);return all.length===1?all[0]:''}
 /* 页面上像目录的链接：独占一行（列表项、表格格子、短段落）的站内作品链接，按出现顺序 */
 function wsToc(html,real){const d=new DOMParser().parseFromString(html,'text/html');
  d.querySelectorAll('#headerContainer,#headertemplate,.wst-header,.header_notes,.licenseContainer,.wst-license,.navbox,.wst-navbox,sup.reference,.references,.mw-references-wrap,.ambox,.noprint,table.metadata,.mw-editsection').forEach(e=>e.remove());
@@ -2579,7 +2584,7 @@ async function wsImport(title,onp,depth=0){const main=await wsApi({action:'parse
   await Promise.all([worker(),worker(),worker(),worker()]);
   subs.forEach((x,k)=>chs.push({title:name(x),html:out[k]}))}
  const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(real.replace(/\s*[（(][^）)]*[）)]\s*$/,''))}</title></head><body>`+chs.map(c=>`<h2>${esc(c.title)}</h2>`+c.html).join('')+'</body></html>';
- return new File([html],safeName(real)+'.html',{type:'text/html'})}
+ const f=new File([html],safeName(real)+'.html',{type:'text/html'});f.wsAuthor=wsAuthorOf(mhtml);return f}
 
 /* 互联网档案馆：只取公开可下载（非借阅）的文本 */
 async function iaSearch(q,qs,lend,mode){const qe=x=>String(x).replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g,' ').replace(/\s+/g,' ').trim();const f=qs.map(qe).filter(Boolean).map(x=>mode==='title'?`title:(${x})`:mode==='author'?`creator:(${x})`:`title:(${x}) OR creator:(${x})`).join(' OR ');const u='https://archive.org/advancedsearch.php?q='+encodeURIComponent(`(${f}) AND mediatype:texts AND ${lend?'':'NOT '}access-restricted-item:true`)+'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=language&fl[]=year&fl[]=downloads&sort[]=downloads+desc&rows=60&output=json';
@@ -2706,7 +2711,7 @@ async function getBook(it,btn){if(it.lend){window.open(it.page,'_blank','noopene
    const u8=await netGet(url,it.auth);if(u8.length<200)throw new Error('下载到的文件不完整');
    file=new File([u8],safeName(ext==='txt'&&it.author?`《${it.title}》作者：${it.author}`:it.title)+'.'+ext)}
   say('装订中…');const m=await importFiles([file],{silent:true});if(!m)throw new Error('这本书打不开');
-  if(it.author&&!m.author){m.author=it.author;await putMeta(m)}it.got=m.id;done();toast(`《${m.title}》已收入书架`);renderShelf()}
+  const au=it.author||file.wsAuthor;if(au&&!m.author){m.author=au;await putMeta(m)}it.got=m.id;done();toast(`《${m.title}》已收入书架`);renderShelf()}
  catch(e){done('重试');
   if(e.cors&&it.page)toast('这个书源不让网页直接下载','去下载',()=>window.open(it.page,'_blank','noopener'));else toast((it.lg?'没取下来：':'下载失败：')+(e.message||e))}
  finally{fBusy=false;try{wl?.release()}catch(e){}}}
