@@ -1,0 +1,5 @@
+《重編國語辭典修訂本》，著作權屬中華民國教育部，依「創用CC 姓名標示-禁止改作 3.0 臺灣」授權條款釋出。
+Dictionary text (c) Ministry of Education, Taiwan, R.O.C. — CC BY-ND 3.0 TW.
+https://dict.revised.moe.edu.tw/
+資料取自 https://github.com/g0v/moedict-data（格式轉換部分以 CC0 釋出），臺灣學術網路第六版。
+青燈只把它按字頭切成小檔案並壓縮，方便離線查閱；釋義文字未作改動。

@@ -1,0 +1,4 @@
+文字识别「准」用的组件：
+- PaddleOCR.js 0.4.2 与 PP-OCRv6 small 检测、识别模型，© PaddlePaddle Authors，Apache-2.0（见 LICENSE）
+  青灯的改动：index.mjs 改用同目录的 js-yaml，去掉主线程里用不到的 clipper-lib、opencv-js 引用
+- worker 内含 OpenCV.js（Apache-2.0）、clipper-lib（BSL-1.0）、js-yaml（MIT）、ONNX Runtime Web 1.26.0（MIT，© Microsoft）

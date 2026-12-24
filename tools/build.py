@@ -36,11 +36,11 @@ sw.register('sw.js',{updateViaCache:'none'}).then(r=>{addEventListener('visibili
 """
 i=s.rindex("</body>");s=s[:i]+REG+s[i:]
 open(os.path.join(out,'index.html'),'w',encoding='utf-8').write(s)
-vend=['vendor/jszip/3.10.1/jszip.min.js','vendor/pdf.js/3.11.174/pdf.min.js','vendor/pdf.js/3.11.174/pdf.worker.min.js','vendor/mammoth/1.8.0/mammoth.browser.min.js','vendor/anthropic/sdk.bundle.mjs']
+vend=['vendor/jszip/3.10.1/jszip.min.js','vendor/pdf.js/3.11.174/pdf.min.js','vendor/pdf.js/3.11.174/pdf.worker.min.js','vendor/mammoth/1.13.1/mammoth.browser.min.js','vendor/anthropic/sdk.bundle.mjs']
 for v in vend: assert os.path.exists(os.path.join(out,v)),v
 core=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 # 闲时慢慢补齐：字体、解压、中文 PDF 字符表（识别扫描件的 17MB 不预存，用过一次才留下）
-warm=['vendor/fonts/noto-serif-sc/400.css','vendor/fonts/noto-serif-sc/600.css','vendor/pdfjs-data/cmaps-zh.json','vendor/7z-wasm/7zz.umd.js','vendor/7z-wasm/7zz.wasm']
+warm=['vendor/fonts/noto-serif-sc/400.css','vendor/fonts/noto-serif-sc/600.css','vendor/pdfjs-data/cmaps-zh.json','vendor/7z-wasm/7zz.umd.js','vendor/7z-wasm/7zz.wasm','vendor/opencc/t2cn.js','vendor/opencc/cn2t.js','vendor/ts-fsrs/index.umd.js']
 fd='vendor/fonts/noto-serif-sc/files';warm+=[fd+'/'+f for f in sorted(os.listdir(os.path.join(out,fd))) if f.endswith('.woff2')]
 for v in warm: assert os.path.exists(os.path.join(out,v)),v
 # 组件内容没变，缓存名就不变，更新页面时不必重新下载
@@ -60,8 +60,10 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.
  await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('shijuan-')&&k!==C&&k!==V)await caches.delete(k);await self.clients.claim()})())});
 let warming=false;
-self.addEventListener('message',e=>{if(e.data!=='warm'||warming)return;warming=true;
- e.waitUntil((async()=>{const v=await caches.open(V);for(const u of WARM){if(await v.match(u))continue;await v.put(u,await get(u))}})().catch(()=>{}).then(()=>{warming=false}))});
+/* 查过一次词典，就把整本词典（约 20MB）在后台存下，断网也能查 */
+const DICT=[...Array(256)].map((_,i)=>'./vendor/moedict/'+i.toString(16).padStart(2,'0')+'.bin');
+self.addEventListener('message',e=>{if(!['warm','dict'].includes(e.data)||warming)return;warming=true;
+ e.waitUntil((async()=>{const v=await caches.open(V);for(const u of e.data==='dict'?DICT:WARM){if(await v.match(u))continue;await v.put(u,await get(u))}})().catch(()=>{}).then(()=>{warming=false}))});
 const ROOT=new URL('./',self.location).pathname;
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(ROOT))return;
  const p=u.pathname.slice(ROOT.length);
