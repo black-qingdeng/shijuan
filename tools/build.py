@@ -60,10 +60,10 @@ self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.
  await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('shijuan-')&&k!==C&&k!==V)await caches.delete(k);await self.clients.claim()})())});
 let warming=false;
-/* 查过一次词典，就把整本词典（约 20MB）在后台存下，断网也能查 */
-const DICT=[...Array(256)].map((_,i)=>'./vendor/moedict/'+i.toString(16).padStart(2,'0')+'.bin');
-self.addEventListener('message',e=>{if(!['warm','dict'].includes(e.data)||warming)return;warming=true;
- e.waitUntil((async()=>{const v=await caches.open(V);for(const u of e.data==='dict'?DICT:WARM){if(await v.match(u))continue;await v.put(u,await get(u))}})().catch(()=>{}).then(()=>{warming=false}))});
+/* 查过一次词典，就把那本词典（中文约 20MB，英文约 7MB）在后台存下，断网也能查 */
+const PARTS=(d,n)=>[...Array(n)].map((_,i)=>'./vendor/'+d+'/'+i.toString(16).padStart(2,'0')+'.bin'),SETS={warm:WARM,dict:PARTS('moedict',256),endict:PARTS('ecdict',128)};
+self.addEventListener('message',e=>{if(!Object.hasOwn(SETS,e.data)||warming)return;warming=true;
+ e.waitUntil((async()=>{const v=await caches.open(V);for(const u of SETS[e.data]){if(await v.match(u))continue;await v.put(u,await get(u))}})().catch(()=>{}).then(()=>{warming=false}))});
 const ROOT=new URL('./',self.location).pathname;
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(ROOT))return;
  const p=u.pathname.slice(ROOT.length);
