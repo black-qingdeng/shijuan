@@ -14,3 +14,5 @@
 - 书与笔记只存在你自己的设备里，不上传；用「备份全部 / 从备份恢复」在设备间搬运
 
 打开网页后：iPhone 用 Safari「分享 → 添加到主屏幕」，Mac 用 Safari「文件 → 添加到程序坞」。
+
+安卓手机：[下载青灯 App](https://github.com/black-qingdeng/shijuan/releases/latest/download/qingdeng.apk)，点开安装即可。以后更新下载同一个链接，直接覆盖安装，不要先卸载，否则书会一起删掉。
