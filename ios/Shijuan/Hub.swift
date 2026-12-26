@@ -53,6 +53,8 @@ final class Hub: NSObject, ObservableObject {
     static let scheme = "shijuan"
     @Published var loaded = false      // 网页准备好了：启动的那盏灯淡出
     @Published var reading = false     // 正在读书（菜单收起）：藏状态栏、屏幕常亮
+    @Published var theme = ""          // 日夜：空的是跟随系统
+    @Published var clash = false       // 纸色和日夜对不上：状态栏的字会看不清，先藏起来
     @Published var dark = false        // 纸色是深色：系统面板也用深色
     private let tick = UISelectionFeedbackGenerator()
     private var folderReply: ((Any?, String?) -> Void)?
@@ -61,9 +63,9 @@ final class Hub: NSObject, ObservableObject {
     static let stateScript = """
     (function(){const R=document.getElementById('reader'),V=document.getElementById('view'),P=document.getElementById('ftPg');if(!R)return;
      const post=m=>{try{window.webkit.messageHandlers.shijuan.postMessage(m)}catch(e){}};let last='';
-     const send=()=>{const reading=R.classList.contains('on')&&!R.classList.contains('ui');
+     const mq=matchMedia('(prefers-color-scheme: dark)');const send=()=>{const reading=R.classList.contains('on')&&!R.classList.contains('ui');
       const bg=getComputedStyle(R.classList.contains('on')?R:document.body).backgroundColor;const m=(bg.match(/[\\d.]+/g)||[255,255,255]).map(Number);
-      const dark=(.299*m[0]+.587*m[1]+.114*m[2])<110;const k=reading+'|'+dark;if(k!==last){last=k;post({cmd:'state',reading,dark})}};
+      const dark=(.299*m[0]+.587*m[1]+.114*m[2])<110;const theme=document.documentElement.dataset.theme||'';const clash=R.classList.contains('on')&&dark!==mq.matches;const k=reading+'|'+dark+'|'+theme+'|'+clash;if(k!==last){last=k;post({cmd:'state',reading,dark,theme,clash})}};mq.addEventListener('change',()=>send());
      new MutationObserver(send).observe(R,{attributes:true,attributeFilter:['class','data-skin']});
      new MutationObserver(send).observe(document.documentElement,{attributes:true});send();
      post({cmd:'ready'});
@@ -94,6 +96,9 @@ final class Hub: NSObject, ObservableObject {
             try? fm.removeItem(at: dest)
             try fm.copyItem(at: url, to: dest)
         } catch { return nil }
+        // 系统先替我们复制了一份在 Documents/Inbox，用完就删；别处的文件绝不动
+        let own = fm.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("Inbox").resolvingSymlinksInPath().path
+        if url.resolvingSymlinksInPath().path.hasPrefix(own + "/") { try? fm.removeItem(at: url) }
         let enc = name.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? name
         return "\(Hub.scheme)://app/__inbox/\(enc)"
     }
@@ -137,9 +142,21 @@ final class Hub: NSObject, ObservableObject {
         return top
     }
 
+    /// 没存成也要告诉网页，不能悄无声息
+    private func saveFailed(_ why: String) {
+        let safe = why.replacingOccurrences(of: "\\", with: "").replacingOccurrences(of: "'", with: "").replacingOccurrences(of: "\n", with: " ")
+        web?.evaluateJavaScript("dispatchEvent(new CustomEvent('shijuan-saved',{detail:{ok:false,err:'\(safe)'}}))")
+    }
+
     private func presentShare(_ url: URL) {
-        guard let top = topController() else { return }
+        guard let top = topController() else { saveFailed("现在打不开存放的面板"); return }
         let vc = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        // 告诉网页这次存了没有：存好了才算备份过，关掉面板就不算
+        vc.completionWithItemsHandler = { [weak self] _, completed, _, _ in
+            let ok = completed ? "true" : "false"
+            self?.web?.evaluateJavaScript("dispatchEvent(new CustomEvent('shijuan-saved',{detail:{ok:\(ok)}}))")
+            try? FileManager.default.removeItem(at: url)
+        }
         if let pop = vc.popoverPresentationController {           // iPad 需要一个锚点
             pop.sourceView = top.view
             pop.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.maxY - 40, width: 1, height: 1)
@@ -238,6 +255,12 @@ extension Hub: WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
         completionHandler(dest)
     }
 
+    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
+        if let u = lastDownload { try? FileManager.default.removeItem(at: u) }
+        lastDownload = nil
+        DispatchQueue.main.async { self.saveFailed(error.localizedDescription) }
+    }
+
     func downloadDidFinish(_ download: WKDownload) {
         guard let u = lastDownload else { return }
         DispatchQueue.main.async { self.presentShare(u) }
@@ -279,6 +302,8 @@ extension Hub: WKScriptMessageHandlerWithReply {
         case "state":
             reading = body["reading"] as? Bool ?? false
             dark = body["dark"] as? Bool ?? false
+            theme = body["theme"] as? String ?? ""
+            clash = body["clash"] as? Bool ?? false
             UIApplication.shared.isIdleTimerDisabled = reading
             replyHandler(nil, nil)
         case "ready":
@@ -295,7 +320,7 @@ extension Hub: WKScriptMessageHandlerWithReply {
         case "ocr":
             guard let img = body["img"] as? String else { replyHandler(nil, "no image"); return }
             let langs = body["langs"] as? [String] ?? ["zh-Hans", "zh-Hant", "en-US"]
-            OCR.recognize(dataURL: img, languages: langs) { lines in replyHandler(lines, nil) }
+            OCR.recognize(dataURL: img, languages: langs) { lines, err in replyHandler(lines, err) }
         default:
             replyHandler(nil, "unknown command")
         }
@@ -360,13 +385,13 @@ final class AppFiles: NSObject, WKURLSchemeHandler {
 
 enum OCR {
     /// 识别一张页面图片，按行返回文字与位置（像素坐标，原点在左上角）。
-    static func recognize(dataURL: String, languages: [String], done: @escaping ([[String: Any]]) -> Void) {
+    static func recognize(dataURL: String, languages: [String], done: @escaping ([[String: Any]]?, String?) -> Void) {
         DispatchQueue.global(qos: .userInitiated).async {
             guard let comma = dataURL.firstIndex(of: ","),
                   let data = Data(base64Encoded: String(dataURL[dataURL.index(after: comma)...])),
                   let image = UIImage(data: data), let cg = image.cgImage else {
                 NSLog("[青灯] 文字识别：图片解不开，长度 %d", dataURL.count)
-                DispatchQueue.main.async { done([]) }; return
+                DispatchQueue.main.async { done(nil, "图片解不开") }; return
             }
             let W = CGFloat(cg.width), H = CGFloat(cg.height)
             let request = VNRecognizeTextRequest()
@@ -386,9 +411,13 @@ enum OCR {
                                   "x0": b.minX * W, "x1": b.maxX * W,
                                   "y0": (1 - b.maxY) * H, "y1": (1 - b.minY) * H])
                 }
-            } catch { NSLog("[青灯] 文字识别出错：%@", String(describing: error)) }
+            } catch {
+                NSLog("[青灯] 文字识别出错：%@", String(describing: error))
+                let why = error.localizedDescription
+                DispatchQueue.main.async { done(nil, why) }; return
+            }
             NSLog("[青灯] 文字识别：%dx%d 语言 %@（支持 %@）得到 %d 行", Int(W), Int(H), langs.joined(separator: ","), supported.joined(separator: ","), lines.count)
-            DispatchQueue.main.async { done(lines) }
+            DispatchQueue.main.async { done(lines, nil) }
         }
     }
 }

@@ -19,8 +19,8 @@ struct ShijuanApp: App {
             }
             .background(Color("LaunchBg"))
             .animation(.easeOut(duration: 0.45), value: hub.loaded)
-            .statusBarHidden(hub.reading)
-            .preferredColorScheme(hub.dark ? .dark : .light)
+            .statusBarHidden(hub.reading || hub.clash)
+            .preferredColorScheme(hub.theme == "dark" ? .dark : hub.theme == "light" ? .light : nil)
             .onOpenURL { url in hub.receive(url) }
         }
     }

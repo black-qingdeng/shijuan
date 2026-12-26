@@ -44,34 +44,49 @@ warm=['vendor/fonts/noto-serif-sc/400.css','vendor/fonts/noto-serif-sc/600.css',
 fd='vendor/fonts/noto-serif-sc/files';warm+=[fd+'/'+f for f in sorted(os.listdir(os.path.join(out,fd))) if f.endswith('.woff2')]
 for v in warm: assert os.path.exists(os.path.join(out,v)),v
 # 组件内容没变，缓存名就不变，更新页面时不必重新下载
-h=hashlib.sha1()
-for root,ds,fs in os.walk(os.path.join(out,'vendor')):
-    ds.sort()
-    for f in sorted(fs):
-        if f.startswith('.'): continue
-        q=os.path.join(root,f);h.update(os.path.relpath(q,out).encode());h.update(open(q,'rb').read())
+# 每个组件文件夹各存各的：换了词典，不会连累识别组件重新下载
+VH={}
+for d in sorted(os.listdir(os.path.join(out,'vendor'))):
+    if d.startswith('.') or not os.path.isdir(os.path.join(out,'vendor',d)): continue
+    h=hashlib.sha1()
+    for root,ds,fs in os.walk(os.path.join(out,'vendor',d)):
+        ds.sort()
+        for f in sorted(fs):
+            if f.startswith('.') or f.startswith('LICENSE') or f=='说明.txt': continue
+            q=os.path.join(root,f);h.update(os.path.relpath(q,out).encode());h.update(open(q,'rb').read())
+    VH[d]=h.hexdigest()[:10]
+ocr=sorted('./'+os.path.relpath(os.path.join(r,f),out) for r,_,fs in os.walk(os.path.join(out,'vendor/paddleocr')) for f in fs if not f.startswith('.') and not f.startswith('LICENSE') and f!='说明.txt')
 SW=r"""// 青灯离线版：页面与组件存在本机，打开时不等网络
-const C='shijuan-offline-@VER@',V='shijuan-vendor-@VH@',STAMP='@STAMP@';
-const CORE=@CORE@,VEND=@VEND@,WARM=@WARM@;
+const C='shijuan-offline-@VER@',STAMP='@STAMP@';
+/* 组件按文件夹分开存；OLD 是上一版合在一起的那份，内容没变就直接从里面取，不重新下载 */
+const VH=@VH@,OLD='shijuan-vendor-b3c5980585',dirV=p=>p.replace(/^\.\//,'').split('/')[1],vName=p=>'shijuan-v-'+dirV(p)+'-'+(VH[dirV(p)]||'0'),vOpen=p=>caches.open(vName(p));
+const KEEP=new Set([C,...Object.keys(VH).map(d=>'shijuan-v-'+d+'-'+VH[d])]);
+/* OLDH：那一份里各文件夹的指纹；以后哪个文件夹换了内容，就不再拿旧的充数 */
+const OLDH={"7z-wasm": "d213a2996c", "anthropic": "eea53b5374", "ecdict": "3a54f298c3", "fonts": "49b8a9a63f", "jszip": "86c13466a4", "mammoth": "42e9b9449f", "moedict": "3a3db179cb", "opencc": "8bae3c7afc", "paddleocr": "3c036cf944", "pdf.js": "a5198f6e01", "pdfjs-data": "9857e5b288", "tesseract": "78996a9baa", "ts-fsrs": "0ab90acdec"},same=p=>!!VH[dirV(p)]&&VH[dirV(p)]===OLDH[dirV(p)];
+const old=async q=>{const p=typeof q==='string'?q:new URL(q.url).pathname.slice(ROOT.length);return same(p)&&await caches.has(OLD)?(await caches.open(OLD)).match(q,{ignoreSearch:true}):undefined};
+/* 旧的那份原地接着用，不搬：搬几百个文件会把缓存占住，那时再打开就是白屏 */
+const have=async u=>await (await vOpen(u)).match(u)||await old(u);
+const CORE=@CORE@,VEND=@VEND@,WARM=@WARM@,OCR=@OCR@;
 const get=u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r});
-self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C),v=await caches.open(V);
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);
  await Promise.all(CORE.map(async u=>{const r=await get(u);if(u==='./index.html'&&!(await r.clone().text()).includes("const BUILD='"+STAMP+"'"))throw new Error('页面与缓存脚本版本不一致，下次再试');await c.put(u,r)}));
- await Promise.all(VEND.map(async u=>{if(!await v.match(u))await v.put(u,await get(u))}));
+ await Promise.all(VEND.map(async u=>{if(!await have(u))await (await vOpen(u)).put(u,await get(u))}));
  await self.skipWaiting()})())});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('shijuan-')&&k!==C&&k!==V)await caches.delete(k);await self.clients.claim()})())});
-let warming=false;
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('shijuan-')&&!KEEP.has(k)&&!(k===OLD&&Object.keys(VH).some(d=>VH[d]===OLDH[d])))await caches.delete(k);await self.clients.claim()})())});
+let chain=Promise.resolve();const queued=new Set();
 /* 查过一次词典，就把那本词典（中文约 20MB，英文约 7MB）在后台存下，断网也能查 */
-const PARTS=(d,n)=>[...Array(n)].map((_,i)=>'./vendor/'+d+'/'+i.toString(16).padStart(2,'0')+'.bin'),SETS={warm:WARM,dict:PARTS('moedict',256),endict:PARTS('ecdict',128)};
-self.addEventListener('message',e=>{if(!Object.hasOwn(SETS,e.data)||warming)return;warming=true;
- e.waitUntil((async()=>{const v=await caches.open(V);for(const u of SETS[e.data]){if(await v.match(u))continue;await v.put(u,await get(u))}})().catch(()=>{}).then(()=>{warming=false}))});
+const PARTS=(d,n)=>[...Array(n)].map((_,i)=>'./vendor/'+d+'/'+i.toString(16).padStart(2,'0')+'.bin'),SETS={warm:WARM,dict:PARTS('moedict',256),endict:PARTS('ecdict',128),ocr:OCR};
+self.addEventListener('message',e=>{if(!Object.hasOwn(SETS,e.data)||queued.has(e.data))return;const k=e.data;queued.add(k);
+ /* 排队一样样来；个别文件没下成就跳过，连着三个都不成多半是断网，先停 */
+ chain=chain.then(async()=>{let bad=0;for(const u of SETS[k]){try{if(await have(u))continue;await (await vOpen(u)).put(u,await get(u));bad=0}catch(x){if(++bad>=3)break}}}).catch(()=>{}).then(()=>{queued.delete(k)});e.waitUntil(chain)});
 const ROOT=new URL('./',self.location).pathname;
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET'||u.origin!==self.location.origin||!u.pathname.startsWith(ROOT))return;
  const p=u.pathname.slice(ROOT.length);
  if(q.mode==='navigate'){if(p===''||p==='index.html')e.respondWith(caches.open(C).then(c=>c.match('./index.html')).then(r=>r||fetch(q)));return}
- if(p.startsWith('vendor/')){e.respondWith((async()=>{const v=await caches.open(V),hit=await v.match(q,{ignoreSearch:true});if(hit)return hit;const r=await fetch(q);if(r.status===200){const cp=r.clone();e.waitUntil(v.put(q,cp).catch(()=>{}))}return r})());return}
+ if(p.startsWith('vendor/')){e.respondWith((async()=>{const v=await vOpen(p),hit=await v.match(q,{ignoreSearch:true})||await old(q);if(hit)return hit;const r=await fetch(q);if(r.status===200){const cp=r.clone();e.waitUntil(v.put(q,cp).catch(()=>{}))}return r})());return}
  if(CORE.includes('./'+p))e.respondWith(caches.open(C).then(c=>c.match('./'+p)).then(r=>r||fetch(q)))});
 """
 J=lambda x:json.dumps(x,ensure_ascii=False)
-for k,v in {'@VER@':time.strftime('%Y%m%d%H%M%S'),'@VH@':h.hexdigest()[:10],'@STAMP@':STAMP,'@CORE@':J(core),'@VEND@':J(['./'+x for x in vend]),'@WARM@':J(['./'+x for x in warm])}.items(): SW=SW.replace(k,v)
+for k,v in {'@VER@':time.strftime('%Y%m%d%H%M%S'),'@VH@':J(VH),'@OCR@':J(ocr),'@STAMP@':STAMP,'@CORE@':J(core),'@VEND@':J(['./'+x for x in vend]),'@WARM@':J(['./'+x for x in warm])}.items(): SW=SW.replace(k,v)
 open(os.path.join(out,'sw.js'),'w',encoding='utf-8').write(SW)
 print('built',len(s))
