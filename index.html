@@ -325,7 +325,7 @@ html.mac.inapp .chrome.top{padding-left:84px}
 #bkLine .ic,#cloudNote .ic,#dirTip .ic{min-height:0;min-width:0;padding:0 2px;font-size:13px;color:inherit}
 .shr{display:flex;gap:14px;align-items:flex-end}.sortb{flex:none}
 .sortb{font-size:13px;color:var(--mute);min-height:36px;letter-spacing:.06em;padding:0 2px}
-.cats{display:flex;gap:6px;margin:-14px 0 28px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 92%,#0000)}.cats::-webkit-scrollbar{display:none}
+.cats{display:flex;gap:6px;margin:-14px 0 28px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 92%,#0000);mask-image:linear-gradient(90deg,#000 92%,#0000)}.cats::-webkit-scrollbar{display:none}
 .ftabs{scrollbar-width:none}.ftabs::-webkit-scrollbar{display:none}
 .cats button{flex:none;min-height:36px;padding:0 13px;font-size:14px;color:var(--mute);border-radius:999px;letter-spacing:.06em;white-space:nowrap}
 .cats button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -590,7 +590,7 @@ body{background:radial-gradient(130% 52% at 50% -8%,var(--glow),#0000 62%) no-re
 .smenu .ma{display:flex;flex-direction:column;margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
 .smenu .ma button{justify-content:flex-start;text-align:left;min-height:40px;font-size:14px;padding:0 2px;color:var(--ink);letter-spacing:.06em}
 .smenu .ma [data-cat-ai]{color:var(--accent)}
-@media (max-width:700px){.cats{gap:2px!important;mask-image:linear-gradient(90deg,#000 88%,#0000)!important;overflow-x:auto!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-right:28px}.cats button{scroll-snap-align:start}.cats button{padding:0 9px!important;font-size:13px!important}.cats small{margin-left:3px!important;font-size:12px!important}.today{gap:12px;padding:12px 14px}.today .wk{gap:3px}.today .wk>span{width:10px}}
+@media (max-width:700px){.cats{gap:2px!important;-webkit-mask-image:linear-gradient(90deg,#000 88%,#0000)!important;mask-image:linear-gradient(90deg,#000 88%,#0000)!important;overflow-x:auto!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-right:28px}.cats button{scroll-snap-align:start}.cats button{padding:0 9px!important;font-size:13px!important}.cats small{margin-left:3px!important;font-size:12px!important}.today{gap:12px;padding:12px 14px}.today .wk{gap:3px}.today .wk>span{width:10px}}
 
 /* ===== 第五版：原配色；首行回到立体叠放的书；重心下移 ===== */
 .hero{background:none!important;box-shadow:none!important;outline:0!important;border:0!important;border-radius:0!important;padding:18px 0 26px!important;margin-top:0!important}
@@ -867,12 +867,22 @@ body{background:radial-gradient(130% 52% at 50% -8%,var(--glow),#0000 62%) no-re
 <script>
 /* 旧网页内核（部分华为、旧安卓系统自带的）不认 light-dark() 与 color-mix()，不补的话界面会没有底色。新内核直接跳过 */
 (function(){var F=0;try{F=localStorage.getItem('shijuan.oldcss')==='1'}catch(e){}var C=window.CSS&&CSS.supports?function(v){return CSS.supports('color',v)}:function(){return false};
-var ld=F||!C('light-dark(red,red)'),cm=F||!C('color-mix(in srgb,red 50%,blue)');if(!ld&&!cm)return;
-var st=document.querySelector('style'),t=st.textContent,D=document.documentElement,mx={},n=0,L='--qL:initial;--qD: ;',K='--qL: ;--qD:initial;';
+[Array,String,Uint8Array].forEach(function(C){if(!C.prototype.at)Object.defineProperty(C.prototype,'at',{configurable:true,writable:true,value:function(i){i=Math.trunc(i)||0;return this[i<0?i+this.length:i]}})});
+if(!window.structuredClone)window.structuredClone=function(v){var M=new Map(),f=function(x){if(!x||typeof x!=='object')return x;if(M.has(x))return M.get(x);var r;
+ if(x instanceof ArrayBuffer)r=x.slice(0);else if(x instanceof DataView)r=new DataView(f(x.buffer),x.byteOffset,x.byteLength);else if(ArrayBuffer.isView(x))r=x.slice();else if(x instanceof Date)r=new Date(+x);else if(x instanceof Map){r=new Map();M.set(x,r);x.forEach(function(b,a){r.set(f(a),f(b))});return r}else if(x instanceof Set){r=new Set();M.set(x,r);x.forEach(function(b){r.add(f(b))});return r}
+ else if(Array.isArray(x)){r=new Array(x.length);M.set(x,r);for(var i=0;i<x.length;i++)r[i]=f(x[i]);return r}
+ else if(x instanceof Error){r=new Error(x.message);r.name=x.name}
+ else{var p=Object.getPrototypeOf(x);if(p!==null&&p!==Object.prototype&&!/^\[object Object\]$/.test(Object.prototype.toString.call(x)))r=x;else{r={};M.set(x,r);Object.keys(x).forEach(function(k){r[k]=f(x[k])});return r}}
+ M.set(x,r);return r};return f(v)};
+if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+var ld=F||!C('light-dark(red,red)'),cm=F||!C('color-mix(in srgb,red 50%,blue)'),ly=F||!window.CSSLayerBlockRule;if(!ld&&!cm&&!ly)return;
+var st=[].filter.call(document.querySelectorAll('style'),function(e){return e.textContent.indexOf(':root{color-scheme:light dark')>=0})[0];if(!st)return;
+var t=st.textContent,D=document.documentElement,mx={},n=0,L='--qL:initial;--qD: ;',K='--qL: ;--qD:initial;';
 if(cm)t=t.replace(/color-mix\(in srgb,(var\(--\w+\)|#\w+) (\d+)%,(transparent|var\(--\w+\)|#\w+)\)/g,function(a,x,p,y){if(!mx[a])mx[a]={n:'--cm'+(++n),x:x,p:p/100,y:y};return'var('+mx[a].n+')'});
 if(ld){t=t.replace(/light-dark\(([^,()]+),([^()]+)\)/g,'var(--qL,$1) var(--qD,$2)');
  var r=/:root\{color-scheme:light dark;([^}]*)\}/.exec(t),r2=/:root\{(--sh:[^}]*)\}/.exec(t),own=(r?r[1]:'')+';'+(r2?r2[1]:'');
  t=':root{'+L+'}@media (prefers-color-scheme:dark){:root{'+K+'}}:root[data-theme=light]{'+L+'}:root[data-theme=dark]{'+K+'}\n#reader[data-skin=ink]{'+K+own+'}\n'+t}
+if(ly)t=t.replace('@layer app0{*{box-sizing:border-box;min-width:0}}','*{box-sizing:border-box;min-width:0}');
 st.textContent=t;if(!cm)return;
 var hex=function(v){var q=/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s\/]+([\d.]+))?\s*\)$/.exec(v.trim());if(q)return[+q[1],+q[2],+q[3],q[4]===undefined?1:+q[4]];var m=/^#([0-9a-f]{3,8})$/i.exec(v.trim());if(!m)return null;var h=m[1];if(h.length<6)h=h.replace(/./g,'$&$&');return[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)}).concat(h.length>7?parseInt(h.substr(6,2),16)/255:1)};
 var set=function(el){if(!el)return;var cs=getComputedStyle(el),val=function(x){var m=/^var\((--\w+)\)$/.exec(x);return x==='transparent'?[0,0,0,0]:hex(m?cs.getPropertyValue(m[1]):x)},out=[];
@@ -990,7 +1000,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 
 <script>
 let SAFE=false;try{const n=+(localStorage.getItem('shijuan.bootFail')||0);SAFE=n>=2;localStorage.setItem('shijuan.bootFail',String(n+1));window.__boot0=n;const okB=()=>{try{localStorage.setItem('shijuan.bootFail','0')}catch(e){}};setTimeout(okB,12000);/* 自己切走、关掉的不算打不开 */addEventListener('pagehide',okB);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')okB()})}catch(e){}
-const BUILD='12-30 14:30:24';
+const BUILD='12-30 15:01:06';
 const ERRS=[];function reportErr(e){if(e==null)return;const m=String(e.message||e.reason&&e.reason.message||e.reason||e).slice(0,160);if(!m||m==='undefined'||m==='[object Object]')return;console.error(e);if(ERRS.includes(m))return;ERRS.push(m);const v=document.getElementById('verLine');if(v)v.dataset.err='出错：'+ERRS.join('；');try{verLine()}catch(x){}}
 addEventListener('error',e=>reportErr(e.error||e.message));addEventListener('unhandledrejection',e=>reportErr(e.reason));
 function verLine(){const v=document.getElementById('verLine');if(!v)return;v.textContent=(window.SHIJUAN_NATIVE?'青灯 App':window.SHIJUAN_STANDALONE?'青灯独立版':window.claude?'青灯 · Claude 版':'青灯网页版')+' · 版本 '+BUILD+(v.dataset.err?' · '+v.dataset.err:'')}

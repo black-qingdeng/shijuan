@@ -1,7 +1,7 @@
 // 青灯离线版：页面与组件存在本机，打开时不等网络
-const C='shijuan-offline-20261230143024',STAMP='12-30 14:30:24';
+const C='shijuan-offline-20261230150106',STAMP='12-30 15:01:06';
 /* 组件按文件夹分开存；OLD 是上一版合在一起的那份，内容没变就直接从里面取，不重新下载 */
-const VH={"7z-wasm": "d213a2996c", "anthropic": "eea53b5374", "ecdict": "3a54f298c3", "fonts": "49b8a9a63f", "jszip": "86c13466a4", "mammoth": "42e9b9449f", "moedict": "3a3db179cb", "opencc": "8bae3c7afc", "paddleocr": "3c036cf944", "pdf.js": "a5198f6e01", "pdfjs-data": "9857e5b288", "tesseract": "78996a9baa", "ts-fsrs": "0ab90acdec"},OLD='shijuan-vendor-b3c5980585',dirV=p=>p.replace(/^\.\//,'').split('/')[1],vName=p=>'shijuan-v-'+dirV(p)+'-'+(VH[dirV(p)]||'0'),vOpen=p=>caches.open(vName(p));
+const VH={"7z-wasm": "d213a2996c", "anthropic": "eea53b5374", "ecdict": "3a54f298c3", "fonts": "49b8a9a63f", "jszip": "86c13466a4", "mammoth": "42e9b9449f", "moedict": "3a3db179cb", "opencc": "8bae3c7afc", "paddleocr": "3c036cf944", "pdf.js": "69708c9235", "pdfjs-data": "9857e5b288", "tesseract": "78996a9baa", "ts-fsrs": "0ab90acdec"},OLD='shijuan-vendor-b3c5980585',dirV=p=>p.replace(/^\.\//,'').split('/')[1],vName=p=>'shijuan-v-'+dirV(p)+'-'+(VH[dirV(p)]||'0'),vOpen=p=>caches.open(vName(p));
 const KEEP=new Set([C,...Object.keys(VH).map(d=>'shijuan-v-'+d+'-'+VH[d])]);
 /* OLDH：那一份里各文件夹的指纹；以后哪个文件夹换了内容，就不再拿旧的充数 */
 const OLDH={"7z-wasm": "d213a2996c", "anthropic": "eea53b5374", "ecdict": "3a54f298c3", "fonts": "49b8a9a63f", "jszip": "86c13466a4", "mammoth": "42e9b9449f", "moedict": "3a3db179cb", "opencc": "8bae3c7afc", "paddleocr": "3c036cf944", "pdf.js": "a5198f6e01", "pdfjs-data": "9857e5b288", "tesseract": "78996a9baa", "ts-fsrs": "0ab90acdec"},same=p=>!!VH[dirV(p)]&&VH[dirV(p)]===OLDH[dirV(p)];
