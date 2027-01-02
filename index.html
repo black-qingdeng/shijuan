@@ -369,7 +369,7 @@ html.mac.inapp .chrome.top{padding-left:84px}
 #bookPop .row2{display:flex;justify-content:space-between;align-items:center}
 #bpDel{color:var(--accent);padding:0 2px}
 #dlgIn{font-size:16px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;border-radius:0}
-#finder,#dups,#impErr,#vocp,#linkp{z-index:41;top:0;right:0;bottom:0;width:min(560px,100vw);padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink)}
+#finder,#dups,#impErr,#vocp,#linkp,#bkp{z-index:41;top:0;right:0;bottom:0;width:min(560px,100vw);padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink)}
 .fh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px 20px;border-bottom:1px solid var(--line)}
 .fh>b{font-size:17px;letter-spacing:.24em;font-weight:600}
 .ftabs{display:flex;gap:4px;flex:1;overflow-x:auto}.ftabs button{font-size:14px;color:var(--mute);padding:0 11px;border-radius:999px;min-height:36px;white-space:nowrap}
@@ -387,8 +387,8 @@ html.mac.inapp .chrome.top{padding-left:84px}
 .fb .fin{display:block;width:100%;font-size:16px;padding:9px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;margin:6px 0;border-radius:0;color:inherit}
 .fb .hint2{color:var(--mute);font-size:13px;line-height:1.85}
 .fb .btn{margin-top:10px}
-#linkp h4{margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:.12em}#lkDav,#lkDev{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
-#linkp .lkb{display:flex;flex-wrap:wrap;gap:0 10px}#linkp .hint2{margin:6px 0;overflow-wrap:anywhere}.lkbig,.lkres{margin:8px 0;font-size:15.5px;line-height:1.75}
+#linkp h4,#bkp h4{margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:.12em}#lkDav,#lkDev{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+#linkp .lkb,#bkp .lkb{display:flex;flex-wrap:wrap;gap:0 10px}#linkp .hint2,#bkp .hint2{margin:6px 0;overflow-wrap:anywhere}.bksec{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}.bkrow{padding:12px 0}.bkrow+.bkrow{border-top:1px solid var(--line)}.lkbig,.lkres{margin:8px 0;font-size:15.5px;line-height:1.75}
 .lkcode{margin:10px 0 2px;font:600 34px/1.3 "EB Garamond",Georgia,serif;letter-spacing:.14em;font-variant-numeric:lining-nums tabular-nums}.lkad{margin:0 0 8px;font-size:16px;font-variant-numeric:lining-nums}
 .lkck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15px;line-height:1.6}.lkck input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ink)}.lkgone summary{padding:14px 0 6px;color:var(--mute);font-size:13.5px;cursor:pointer}.lkck small{display:block;color:var(--mute);font-size:12.5px}
 #bookPop .row2+.row2{margin-top:4px}#bpPriv{padding:0 2px;color:var(--mute)}
@@ -876,7 +876,7 @@ html.fold #cont:empty::before{content:"收一本书进来，就从这里接着�
  html.fold .shr .find{flex:1}
  html.fold .rec .dash{padding-bottom:18px}
  /* 目录占左边一屏；设置占右边一屏，正文不蒙不糊，边调边看 */
- html.fold #drawer,html.fold #linkp{width:50vw}
+ html.fold #drawer,html.fold #linkp,html.fold #bkp{width:50vw}
  html.fold #sheet{left:auto;right:0;top:0;bottom:0;transform:none;width:50vw;max-height:none;border-radius:0;padding:calc(18px + env(safe-area-inset-top)) 26px calc(24px + env(safe-area-inset-bottom)) 30px;box-shadow:-1px 0 0 var(--pline,var(--line)),-18px 0 50px -30px #0006}
  html.fold #scrim.see{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
@@ -907,7 +907,7 @@ html.fold #cont:empty::before{content:"收一本书进来，就从这里接着�
  html.fold #shelf>div#home{grid-column:1;grid-row:3;position:sticky;top:10px;align-self:start;padding:0 30px}
  html.fold #shelf>main{grid-column:2;grid-row:3;min-width:0;width:100%;max-width:none;margin:0;padding:0 30px 40px}
  html.fold #home>.recent,html.fold #home>#gjNow{display:none}
- html.fold #drawer,html.fold #sheet,html.fold #linkp{width:33.333vw}
+ html.fold #drawer,html.fold #sheet,html.fold #linkp,html.fold #bkp{width:33.333vw}
  html.fold .hero{grid-template-columns:minmax(0,1fr)!important;justify-items:start;gap:26px!important;padding:12px 0 22px!important}
  html.fold .dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 48px}
  html.fold .dash>:first-child{grid-column:1/-1}
@@ -1054,6 +1054,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 <div id="selBar" hidden><span id="selHl"><button class="dot" data-c="0" aria-label="黄色划线"><i style="background:#ecc94b"></i></button><button class="dot" data-c="1" aria-label="绿色划线"><i style="background:#8cc274"></i></button><button class="dot" data-c="2" aria-label="蓝色划线"><i style="background:#6fa3d6"></i></button><button class="dot" data-c="3" aria-label="红色划线"><i style="background:#de7565"></i></button><span class="sep"></span><button data-a="note">笔记</button></span><span id="selAi"><button data-a="tr">译</button><button data-a="dict">词典</button><button data-a="ex">释义</button><button data-a="word">生词</button></span></div>
 <section class="panel" id="impErr" aria-label="没收进来的书"><div class="fh"><b style="flex:1">没收进来的书</b><button class="ic" id="ieClose">关闭</button></div><div class="fb" id="ieBody"></div></section>
 <section class="panel" id="dups" aria-label="查重"><div class="fh"><b style="flex:1">查重</b><button class="ic" id="dClose">关闭</button></div><div class="fb" id="dBody"></div></section>
+<section class="panel" id="bkp" aria-label="备份"><div class="fh"><b style="flex:1">备份</b><button class="ic" data-bp="close">关闭</button></div><div class="fb" id="bkBody"></div></section>
 <section class="panel" id="linkp" aria-label="互传与同步"><div class="fh"><b style="flex:1">互传与同步</b><button class="ic" data-lk="close">关闭</button></div><div class="fb"><div id="lkWifi"></div><div id="lkDav"></div><div id="lkDev"></div></div></section>
 <section class="panel" id="vocp" aria-label="生词本"><div class="fh"><b style="flex:1">生词本</b><button class="ic" id="vClose">关闭</button></div><div class="fb" id="vBody"></div></section>
 <section class="panel" id="finder" aria-label="找书"><div class="fh"><b>找书</b><div class="ftabs"><button data-ft="search">搜书</button><button data-ft="url">网址收书</button><button data-ft="src">书源</button></div><button class="ic" id="fClose">关闭</button></div><div class="fb" id="fBody"></div></section>
@@ -1067,7 +1068,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 
 <script>
 let SAFE=false;try{const n=+(localStorage.getItem('shijuan.bootFail')||0);SAFE=n>=2;localStorage.setItem('shijuan.bootFail',String(n+1));window.__boot0=n;const okB=()=>{try{localStorage.setItem('shijuan.bootFail','0')}catch(e){}};setTimeout(okB,12000);/* 自己切走、关掉的不算打不开 */addEventListener('pagehide',okB);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')okB()})}catch(e){}
-const BUILD='01-02 10:25:50';
+const BUILD='01-02 16:56:48';
 const ERRS=[];function reportErr(e){if(e==null)return;const m=String(e.message||e.reason&&e.reason.message||e.reason||e).slice(0,160);if(!m||m==='undefined'||m==='[object Object]')return;console.error(e);if(ERRS.includes(m))return;ERRS.push(m);const v=document.getElementById('verLine');if(v)v.dataset.err='出错：'+ERRS.join('；');try{verLine()}catch(x){}}
 addEventListener('error',e=>reportErr(e.error||e.message));addEventListener('unhandledrejection',e=>reportErr(e.reason));
 function verLine(){const v=document.getElementById('verLine');if(!v)return;v.textContent=(window.SHIJUAN_NATIVE?'青灯 App':window.SHIJUAN_STANDALONE?'青灯独立版':window.claude?'青灯 · Claude 版':'青灯网页版')+' · 版本 '+BUILD+(v.dataset.err?' · '+v.dataset.err:'')}
@@ -1853,7 +1854,7 @@ async function photoBook(ims){await loadZip();const z=new JSZip();ims.forEach((f
 async function importFiles(list,opt={}){
  let fs=[...list];if(!fs.length)return null;
  if(!opt.inner){const ims=fs.filter(f=>IMG_F.test(f.name)||(/^image\//.test(f.type)&&!/svg|djvu/.test(f.type)));if(ims.length&&ims.length<=300)try{busy(true,'正在收下图片…');fs=[...fs.filter(f=>!ims.includes(f)),await photoBook(ims)]}catch(e){reportErr(e)}}
- busy(true);const st=opt.stat||{ok:0,dup:0,fail:[]};const many=fs.length>1||!!opt.inner;let lastM=null,metas;try{metas=await allMeta()}catch(e){if(opt.inner)throw e;busy(false);reportErr(e);toast('书库暂时打不开，请稍后再收一次');return null}
+ busy(true);if(!opt.inner)RSP={};const st=opt.stat||{ok:0,dup:0,fail:[]};const many=fs.length>1||!!opt.inner;let lastM=null,metas;try{metas=await allMeta()}catch(e){if(opt.inner)throw e;busy(false);reportErr(e);toast('书库暂时打不开，请稍后再收一次');return null}
  const top=!opt.inner&&fs.length>1;if(!opt.inner)IMP.stop=false;if(top){$('#busyStop').hidden=false;try{IMP.wl=await navigator.wakeLock?.request('screen')}catch(e){IMP.wl=null}}
  if(!opt.inner)IMP.on=(IMP.on||0)+1;
  try{for(const f of fs){const nm=(f.from?f.from+' › ':'')+f.name;
@@ -1863,10 +1864,10 @@ async function importFiles(list,opt={}){
   const job=(async()=>{try{
   if(!f.size){st.fail.push([f.name,'是空文件']);return}
   const isPdf=/\.pdf$/i.test(f.name)||new TextDecoder('latin1').decode(new Uint8Array(await f.slice(0,5).arrayBuffer().catch(()=>new ArrayBuffer(0))))==='%PDF-';
-  if(!isPdf){const zb=await zipBackup(f).catch(()=>null);if(zb){tok.free=true;busy(false);await restoreBackup(zb);return}}
+  if(!isPdf){const zb=await zipBackup(f).catch(()=>null);if(zb){tok.free=true;IMP.cut=null;busy(false);await restoreBackup(zb);return}}
   let buf=null;try{if(!isPdf)buf=await f.arrayBuffer()}catch(e){st.fail.push([f.name,'读不到这个文件（如果在 iCloud 里，先在「文件」App 里点开下载好再收）']);return}
   if(/\.json$/i.test(f.name)){const lg=lgParse(decode(buf));if(lg){tok.free=true;busy(false);await lgImport(lg);return}}
-  const zb=!isPdf&&/\.zip$/i.test(f.name)?await isBackup(buf).catch(()=>false):false;if(zb){tok.free=true;busy(false);await restoreBackup(zb);return}
+  const zb=!isPdf&&/\.zip$/i.test(f.name)?await isBackup(buf).catch(()=>false):false;if(zb){tok.free=true;IMP.cut=null;busy(false);await restoreBackup(zb);return}
   const arc=isPdf?null:await unpackArchive(f,buf,opt.depth||0,tok);if(tok.dead)return;
   if(arc){tok.free=true;if(!arc.length){st.fail.push([f.name,'压缩包里没有认得的书']);return}
    const m=await importFiles(arc.map(x=>{x.from=f.name;return x}),{fromLib:opt.fromLib,silent:true,inner:true,stat:st,depth:(opt.depth||0)+1});if(m)lastM=m;busy(true);return}
@@ -3921,11 +3922,12 @@ async function zipBlob(ents,onp){const enc=new TextEncoder(),parts=[],cd=[];let 
  return new Blob([...parts,...cd,e.buffer],{type:'application/zip'})}
 /* 书的文件偶尔会坏掉或丢失（浏览器存储出错）。坏的记进 bad，跳过它，别让一本书拖垮整份备份 */
 const canRead=async b=>{try{await b.slice(0,1).arrayBuffer();await b.slice(-1).arrayBuffer();return true}catch(e){return false}};
-async function buildBackup(onp,bad=[]){const ms=await allMeta(),ents=[];
+async function buildBackup(onp,bad=[],o={}){const ms=(await allMeta()).filter(m=>!o.ids||(m.type==='sample'?o.part===1:o.ids.has(m.id))),ents=[];
  const man={app:'shijuan',v:1,at:Date.now(),dev:DEV,books:[],vocab:VOC,days:DAYS,daybk:DAYBK,cats:CATS,catsT,settings:S,want:WANT,opds:SRC.opds.map(x=>({name:x.name,url:x.url,user:x.user||'',on:x.on})),lg:(await lgLoad().catch(()=>[])).map(x=>({s:x.s,on:x.on}))};
+ if(o.lite)man.lite=true;if(o.of>1){man.part=o.part;man.of=o.of;if(o.part>1)delete man.settings}
  for(let i=0;i<ms.length;i++){const m=ms[i];onp&&onp(i+1,ms.length,'整理');const {cover,pw,...e}=m;/* PDF 的密码不写进备份 */
-  if(cover&&cover.buf){const ext=/png/.test(cover.type||'')?'png':/gif/.test(cover.type||'')?'gif':/webp/.test(cover.type||'')?'webp':'jpg';e.coverFile=`covers/${m.id}.${ext}`;e.coverType=cover.type||'';ents.push({name:e.coverFile,data:cover.buf})}
-  if(m.type!=='sample'){const b=fileBlob(await getFile(m.id));if(!b||!await canRead(b))bad.push(m);else{e.file=`books/${safeName(m.title)}-${m.id}.${EXT[m.type]||'bin'}`;ents.push({name:e.file,data:b})}}
+  if(!o.lite&&cover&&cover.buf){const ext=/png/.test(cover.type||'')?'png':/gif/.test(cover.type||'')?'gif':/webp/.test(cover.type||'')?'webp':'jpg';e.coverFile=`covers/${m.id}.${ext}`;e.coverType=cover.type||'';ents.push({name:e.coverFile,data:cover.buf})}
+  if(!o.lite&&m.type!=='sample'){const b=fileBlob(await getFile(m.id));if(!b||!await canRead(b))bad.push(m);else{e.file=`books/${safeName(m.title)}-${m.id}.${EXT[m.type]||'bin'}`;ents.push({name:e.file,data:b})}}
   man.books.push(e)}
  ents.push({name:'shijuan.json',data:JSON.stringify(man)},{name:'读我.txt',data:README_TXT});
  return zipBlob(ents,onp&&((i,n)=>onp(i,n,'打包')))}
@@ -3933,6 +3935,7 @@ async function pruneBackups(dir){try{const xs=(await DESK.fs.readdir(dir)).filte
 /* 文件名固定，好让新备份替换旧的（桌面应用自己留最近几份，仍按日期命名） */
 const BK='青灯备份.zip';
 async function doBackup(auto){
+ if(!auto&&!window.claude){openBk();return}
  try{const nb=(await allMeta()).filter(m=>m.type!=='sample').length;let ln=0;try{ln=+localStorage.getItem('shijuan.lastBackupN')||0}catch(e){}
   if(!auto&&!nb){toast('书架上还没有书，先不备份，免得把以前的好备份换掉');return}
   if(!auto&&nb<ln&&!await ask(`现在书架上有 ${nb} 本书，上次备份时有 ${ln} 本。如果存的时候替换旧备份，少掉的书就找不回来了。还要备份吗？`))return;
@@ -3947,18 +3950,78 @@ async function doBackup(auto){
   if(auto)return;
   const dl=window.claude?.use?await claude.use('downloads').catch(()=>null):null;
   if(dl){await dl.save({filename:BKN,data:blob});mark();toast('备份已保存');return}
-  if(window.claude){toast('这里存不了文件，请在电脑上的青灯里备份');return}
-  /* 手机上走系统分享：选「存储到“文件”」，同一文件夹里已有同名备份时系统会问是否替换。分享要紧跟一次点按，所以先请按一下 */
-  const f=new File([blob],BKN,{type:'application/zip'});
-  if(!window.SHIJUAN_NATIVE&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){
-   if(!await ask(`备份好了，共 ${nb-bad.length} 本书，${Math.max(.1,blob.size/1048576).toFixed(1)} MB。点「确定」，选「保存到“文件”」（有的系统叫「存储到“文件”」），${bad.length?'存好就行，旧备份别删。':'存在上次的文件夹里，再点「替换」，旧的就没了。'}`))return;
-   try{await navigator.share({files:[f]})}catch(e){if(e?.name==='AbortError')return;throw e}
-   mark();toast('备份已存好');return}
-  if(window.SHIJUAN_NATIVE){const ok=new Promise(res=>{const h=e=>{removeEventListener('shijuan-saved',h);res(e.detail?.err?'err':!!e.detail?.ok)};addEventListener('shijuan-saved',h);setTimeout(()=>{removeEventListener('shijuan-saved',h);res(null)},600000)});
-   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=BKN;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000);
-   const v=await ok;if(v===true){mark();toast('备份已存好')}else if(v===false)toast('备份没有存，下次记得存');return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=BKN;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},60000);mark();toast('备份已存进下载文件夹')}
+  if(window.claude){toast('这里存不了文件，请在电脑上的青灯里备份');return}}
  catch(e){busy(false);if(e?.code==='declined')return;if(!auto)toast(e?.code==='host_unavailable'?'这个 App 里存不了文件，请在浏览器或电脑上备份':'备份没有完成：'+(e?.message||e?.code||''))}}
+/* ---------- 备份面板（网页版与手机 App）----------
+   书多时整份有几个 GB，手机浏览器存不下这么大的一个文件，就分成几份，一份一份存，每份都能单独恢复。
+   浏览器不会告诉网页文件到底落在哪、存没存成；能核实的（系统的存放窗口）直接记，不能核实的要问过才记 */
+const BP={run:0,plan:null,n:0,sum:0,top:[],cur:null,nat:false,msg:{}};
+const BKPICK=()=>!window.SHIJUAN_NATIVE&&typeof window.showSaveFilePicker==='function';
+const BKPHONE=()=>!window.SHIJUAN_NATIVE&&(IOSDEV||matchMedia('(pointer:coarse)').matches);
+const bkShare=f=>{try{return BKPHONE()&&!BKPICK()&&!!navigator.canShare?.({files:[f]})}catch(e){return false}};
+const bkName=(i,of,bad)=>'青灯备份'+(of>1?`-第${i+1}份-共${of}份`:'')+(bad?'-不全':'')+'.zip';
+async function bkPlan(){const ms=(await allMeta()).filter(m=>m.type!=='sample').sort((a,b)=>(a.added||0)-(b.added||0)||(a.id<b.id?-1:1)),cap=BKPHONE()?300e6:3.5e9,parts=[];let p=null;
+ const bk=[];for(const m of ms){const n=await fileSize(m.id);bk.push({m,n});if(!p||(p.ids.length&&p.size+n>cap))parts.push(p={ids:[],size:0,k:''});p.ids.push(m.id);p.size+=n;p.k+=m.id+':'+n+'|'}
+ for(const x of parts)x.sig=hash(x.k);
+ BP.plan=parts;BP.n=ms.length;BP.sum=bk.reduce((a,x)=>a+x.n,0);BP.top=bk.sort((a,b)=>b.n-a.n).slice(0,3)}
+/* 一周内存好过、书也没变的那几份不用重来 */
+const bkDoneT=p=>{const t=jget('bkDone',{})[p.sig]||0;return Date.now()-t<7*86400000?t:0};
+/* 交出去了、还没得到确认的：记在本机，切去「文件」看一眼回来，哪怕网页重开过，也能接着答 */
+const bkKey=k=>k==='lite'?'lite':BP.plan?.[+k.slice(1)]?.sig,bkPendAll=()=>{const o=jget('bkPend',{})||{};for(const x in o)if(Date.now()-o[x].t>7*86400000)delete o[x];return o};
+const bkPend=k=>bkPendAll()[bkKey(k)],bkPendSet=(k,v)=>{const o=bkPendAll();if(v)o[bkKey(k)]=v;else delete o[bkKey(k)];jset('bkPend',o)};
+const bkT=t=>new Date(t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+async function openBk(){if(BP.nat){openPanel('#bkp');return}const me=++BP.run;BP.plan=BP.cur=null;BP.msg={};openPanel('#bkp');$('#bkBody').innerHTML='<p class="hint2">正在清点书架…</p>';SZ.clear();
+ try{await bkPlan()}catch(e){if(me===BP.run)$('#bkBody').innerHTML='<p class="hint2">书库暂时打不开，请稍后再试。</p>';reportErr(e);return}if(me===BP.run)renderBk()}
+function bkAct(k){const c=BP.cur;
+ if(c?.k===k){const sh=bkShare(c.f),down='<button class="btn ghost" data-bp="down">存到浏览器下载</button>';
+  if(c.wait&&!BKPICK())return`<p class="lkres" role="status">正在交给系统。文件大，面板可能要等十几秒到一两分钟才弹出来，别离开这一页。</p><div class="lkb">${down}</div>`;
+  return`<p class="hint2">已打包，${isoSize(c.f.size)}，还没有存。</p><div class="lkb">${sh?'<button class="btn" data-bp="share">选位置存</button>'+down:`<button class="btn" data-bp="${BKPICK()?'pick':window.SHIJUAN_NATIVE?'nat':'down'}">${BKPICK()||window.SHIJUAN_NATIVE?'选位置存':'存到浏览器下载'}</button>${BKPICK()?down:''}`}</div>${sh?'<p class="hint2">点「选位置存」，等面板弹出来，点「保存到“文件”」（有的系统叫「存储到“文件”」），再选文件夹。</p>':''}`}
+ const q=bkPend(k);
+ if(q)return`<p class="lkres" role="status">${esc(q.how)}请去看一眼，「${esc(q.n)}」在了吗？</p><div class="lkb"><button class="btn" data-bp="yes" data-k="${k}">在，存好了</button><button class="btn ghost" data-bp="no" data-k="${k}">没有</button></div>`;
+ const t=k==='lite'?0:bkDoneT(BP.plan[+k.slice(1)]);
+ return(t?`<p class="hint2">${bkT(t)} 已存好。在那以后的进度和划线不在里面。</p>`:'')+`<div class="lkb"><button class="btn ghost" data-bp="pack" data-k="${k}">${t?'重新打包':'打包'}</button></div>`}
+function renderBk(){if(!BP.plan||!$('#bkp').classList.contains('on'))return;const P=BP.plan,of=P.length,ln=+jget('lastBackupN',0)||0,msg=k=>BP.msg[k]?`<p class="lkres" role="status">${esc(BP.msg[k])}</p>`:'';
+ let h='<h4>只备份记录</h4><p class="hint2">进度、书签、划线、生词、分类和阅读时长，不含书的文件，很小。恢复时，先把书收进来，再恢复它。</p>'+msg('lite')+bkAct('lite');
+ h+='<div class="bksec"><h4>连书一起备份</h4>';
+ if(!BP.n)h+='<p class="hint2">书架上还没有书。</p>';
+ else{h+=`<p class="hint2">书架上有 ${BP.n} 本书，原文件共 ${isoSize(BP.sum)}。备份会把原文件原样装进去，所以和书库一样大。${BP.sum>1e8?'最大的是'+BP.top.map(x=>`${esc(nmOf(x.m))}（${isoSize(x.n)}）`).join('、')+'。':''}</p>`;
+  if(BP.n<ln)h+=`<p class="lkres">上次备份时有 ${ln} 本，现在少了 ${ln-BP.n} 本。旧备份请留着，别替换。</p>`;
+  if(of>1)h+=`<p class="hint2">太大了，一次存不下，分成 ${of} 份，一份一份存，都存好才算备份完。中途关掉也不要紧，存好的不用重来。恢复时把这几份一起选上。</p>`;
+  P.forEach((p,i)=>{const k='p'+i;h+=`<div class="bkrow">${of>1?`<b>第 ${i+1} 份</b> <span class="stat">${p.ids.length} 本 · ${isoSize(p.size)}</span>`:''}${msg(k)}${bkAct(k)}</div>`})}
+ h+='</div>';$('#bkBody').innerHTML=h}
+async function bkPack(k){const lite=k==='lite',i=lite?0:+k.slice(1),P=BP.plan,p=P[i],me=BP.run,bad=[],at=Date.now();
+ if(BP.nat)return;BP.cur=null;BP.msg={};bkPendSet(k,null);
+ busy(true,'正在打包备份…');
+ try{const blob=await buildBackup((a,n,w)=>busy(true,`正在${w||'打包'}备份 · ${a} / ${n}`),bad,lite?{lite:true}:{ids:new Set(p.ids),part:i+1,of:P.length});
+  if(me!==BP.run)return;
+  BP.cur={k,at,bad:bad.length,how:'',f:new File([blob],lite?'青灯记录.zip':bkName(i,P.length,bad.length),{type:'application/zip'})};
+  if(bad.length)BP.msg[k]=`有 ${bad.length} 本书的文件读不出来，没装进去：${bad.slice(0,3).map(nmOf).join('')}${bad.length>3?'等':''}。旧备份请留着，里面可能还有。`}
+ catch(e){BP.msg[k]='没打包成：'+(/Quota|NotReadable|Memory/i.test((e?.name||'')+(e?.message||''))?'手机空间或内存不够，清理一下再试':e?.message||e)}
+ finally{busy(false)}renderBk()}
+/* at：打包的时刻，之后读的都不在里面，所以按它记，不按点「存好了」的时刻 */
+function bkDone(k,bad,at){if(BP.cur?.k===k)BP.cur=null;bkPendSet(k,null);BP.msg[k]='';
+ if(k==='lite'){BP.msg[k]='记录已存好。';renderBk();return}
+ if(bad){BP.msg[k]='存好了，但不全，所以不算备份过。';renderBk();return}
+ const now=Date.now(),D=jget('bkDone',{});for(const x in D)if(now-D[x]>7*86400000)delete D[x];D[BP.plan[+k.slice(1)].sig]=at||now;jset('bkDone',D);
+ /* 眼下的每一份都存过，架上的书就都在里面了 */
+ const ts=BP.plan.map(bkDoneT);if(ts.every(Boolean)){jset('lastBackup',Math.max(...ts));jset('lastBackupN',BP.n);jset('bkSnooze',null);bkLine();bkTip()}
+ renderBk()}
+const bkAnchor=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},600000)};
+async function bkSave(how){const c=BP.cur;if(!c||BP.nat||(c.wait&&how!=='down'))return;const k=c.k,tk=c.tk={},live=()=>BP.cur===c&&c.tk===tk;BP.msg[k]='';
+ const ask_=t=>{if(!live())return;bkPendSet(k,{n:c.f.name,t:Date.now(),how:t,bad:c.bad,at:c.at});BP.cur=null},fail=t=>{if(live())BP.msg[k]=t};
+ const HAND='文件已经交给你选的地方，青灯看不到存没存成。';
+ try{
+  if(how==='share'){const p=navigator.share({files:[c.f]});c.wait=true;renderBk();await p;ask_(HAND)}
+  else if(how==='pick'){c.wait=true;const h=await showSaveFilePicker({suggestedName:c.f.name,types:[{description:'青灯备份',accept:{'application/zip':['.zip']}}]});busy(true,'正在写入…');const w=await h.createWritable();await c.f.stream().pipeTo(w);const n=(await h.getFile()).size;if(n!==c.f.size)throw new Error('写进去的大小对不上');if(live()){bkDone(k,c.bad,c.at);toast(`已存好：${h.name}`)}}
+  else if(how==='nat'){/* App 只报「存了没有」，不说是哪个文件，所以一次只存一份 */BP.nat=true;busy(true,'正在存，文件大时要等一会儿，别关青灯…');
+   const v=await new Promise(res=>{const h=e=>{removeEventListener('shijuan-saved',h);res(e.detail||{})};addEventListener('shijuan-saved',h);setTimeout(()=>{removeEventListener('shijuan-saved',h);res(null)},1800000);bkAnchor(c.f)});
+   if(!v)ask_('等了很久没有回音，不知道存没存成。');else if(!v.ok)fail('还没有存。'+(v.err||''));else if(window.SHIJUAN_ANDROID){if(live())bkDone(k,c.bad,c.at)}else ask_(HAND)}
+  else{bkAnchor(c.f);ask_(IOSDEV?'已交给浏览器下载，一般在「文件」App 的「下载」里。如果问你要不要下载，点「下载」，等它下完。':'已交给浏览器下载，一般在「下载」文件夹里，等它下完。')}
+ }catch(e){fail(e?.name==='AbortError'?'取消了，还没有存。':`没存成：${e?.name==='NotAllowedError'&&how==='share'?'系统没有打开分享面板，请再点一次，或用「存到浏览器下载」':e?.message||e}`)}
+ finally{if(how==='nat')BP.nat=false;if(how==='nat'||how==='pick')busy(false);if(c.tk===tk)c.wait=false}
+ renderBk()}
+$('#bkp').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;const a=b.dataset.bp;
+ if(a==='close')closePanels();else if(a==='pack')bkPack(b.dataset.k);else if(a==='yes'){const q=bkPend(b.dataset.k);bkDone(b.dataset.k,q?.bad,q?.at)}else if(a==='no'){bkPendSet(b.dataset.k,null);BP.msg={[b.dataset.k]:'那就重新打包，再存一次。'};renderBk()}else bkSave(a)});
 async function zipIndex(f){const tl=Math.min(f.size,65557);if(tl<22)return null;const t=new Uint8Array(await f.slice(f.size-tl).arrayBuffer());let p=-1;
  for(let i=t.length-22;i>=0;i--)if(t[i]===0x50&&t[i+1]===0x4b&&t[i+2]===5&&t[i+3]===6){p=i;break}if(p<0)return null;
  const v=new DataView(t.buffer,p),n=v.getUint16(10,true),cs=v.getUint32(12,true),co=v.getUint32(16,true);if(co===0xFFFFFFFF||co+cs>f.size)return null;
@@ -3984,10 +4047,14 @@ async function restoreSet(o){const bk=setFull(cleanSet(o)),now=setFull(cleanSet(
  if(same(bk,now))return false;
  if(!same(now,setFull({}))&&!await ask('书已经恢复好。备份里的阅读设置（字体、字号、纸色、首页风格等）和现在的不一样，要换成备份里的吗？点「罢了」就保留现在的。'))return false;
  for(const k of ['hz','ocr'])if(o[k]===undefined)delete bk[k];Object.assign(S,Object.fromEntries(ks.filter(k=>k in bk).map(k=>[k,bk[k]])));saveS();applyTheme();applyLook();renderSet();return true}
+/* 一次选了几份的备份：只问第一份，结果合在一起报。每次收书重新算 */
+let RSP={};
 async function restoreBackup(z){let man;try{man=JSON.parse(await z.file('shijuan.json').async('string'))}catch(e){toast('备份文件读不出来');return}
  if(man.app!=='shijuan'||!Array.isArray(man.books)){toast('这不是青灯的备份');return}
- if(!await ask(`恢复这份备份？共 ${man.books.length} 本书，备份于 ${new Date(man.at).toLocaleString('zh-CN')}。已有的书会合并：进度取较新的，书签和划线合在一起，不删任何东西。`))return;
- let RS=null;const cur=await allMeta();let nb=0,nm=0,fixedN=0;const lost=[];
+ const bt=man.of>1?(RSP[man.dev+'|'+man.of]||={parts:new Set(),has:[],at:0,nb:0,nm:0,fixedN:0,miss:0,lost:[]}):null;if(bt?.no)return;
+ if(!(bt?.ok&&!bt.parts.has(man.part))&&!await ask(`${man.lite?'恢复这份记录？里面没有书的文件，':'恢复这份备份？'}${bt?`这是第 ${+man.part} 份，共 ${+man.of} 份；一起选上的其他几份会接着恢复。这一份`:''}共 ${man.books.length} 本书，备份于 ${new Date(man.at).toLocaleString('zh-CN')}。已有的书会合并：进度取较新的，书签和划线合在一起，不删任何东西。`)){if(bt)bt.no=true;return}
+ if(bt){bt.ok=true;bt.parts.add(man.part);bt.at=Math.max(bt.at,+man.at||0)}
+ let RS=null;const cur=await allMeta();let nb=bt?.nb||0,nm=bt?.nm||0,fixedN=bt?.fixedN||0,miss=bt?.miss||0;const lost=bt?.lost||[],rest=(i,w)=>{for(const b of man.books.slice(i))if(b?.type!=='sample')lost.push([b?.title||'未知的书',w])};
  /* 生词、日记、分类这些小东西先恢复，不受某一本书出错的影响 */
  try{
  if(Array.isArray(man.vocab)){VOC=mergeById(VOC,man.vocab);saveVoc()}
@@ -3998,22 +4065,23 @@ async function restoreBackup(z){let man;try{man=JSON.parse(await z.file('shijuan
  if(Array.isArray(man.opds)){for(const x of man.opds){const url=String(x?.url||'');if(/^https?:\/\//.test(url)&&!SRC.opds.some(o=>o.url===url))SRC.opds.push({name:String(x.name||'书源').slice(0,24),url,user:String(x.user||''),pass:'',on:x.on!==false})}saveSrc()}
  if(Array.isArray(man.lg)&&man.lg.length){try{const cur=await lgLoad(),have=new Set(cur.map(x=>x.u)),add=man.lg.filter(x=>x&&x.s&&!have.has(lgBase(x.s)+'#'+String(x.s.bookSourceName||'')));if(add.length){for(const x of add){const u=lgBase(x.s)+'#'+String(x.s.bookSourceName||'');cur.push({u,s:x.s,why:lgCheck(x.s),on:x.on!==false})}await lgSave(cur)}}catch(e){reportErr(e)}}
  }catch(e){reportErr(e)}
- for(let i=0;i<man.books.length;i++){try{busy(true,`正在恢复 · ${i+1} / ${man.books.length}`);const {file,coverFile,coverType,...meta}=man.books[i];if(!meta||!meta.id)continue;
-  const ex=cur.find(m=>m.id===meta.id)||cur.find(m=>m.key&&m.key===meta.key);
+ for(let i=0;i<man.books.length;i++){if(bt?.full){rest(i,'空间不够，没轮到');break}if(IMP.stop){rest(i,'按了「停下」，没轮到');break}try{busy(true,`正在恢复${bt?`第 ${+man.part} 份`:''} · ${i+1} / ${man.books.length}`);const {file,coverFile,coverType,...meta}=man.books[i];if(!meta||!meta.id)continue;
+  /* 连载重新下载过，文件会变，按书源里的同一本认 */
+  const ex=cur.find(m=>m.id===meta.id)||cur.find(m=>m.key&&m.key===meta.key)||(meta.lg?.bookUrl&&cur.find(m=>m.lg&&m.lg.u===meta.lg.u&&m.lg.bookUrl===meta.lg.bookUrl));
   if(ex){const rr={nch:meta.nch,pos:meta.pos,posT:meta.posT,chTitle:meta.chTitle,bms:meta.bms,hls:meta.hls,tags:meta.tags,tagsT:meta.tagsT,asset:meta.asset,doneAt:meta.doneAt,doneT:meta.doneT,review:meta.review,secs:{x:ex.secsOther||0}};merge(ex,rr,false);if(!(SYN&&PEERS.has(man.dev))&&(meta.secs||0)>(ex.secs||0)){if(RS&&ex.key)RS.secs[ex.key]=meta.secs-(ex.secs||0);ex.secs=meta.secs}if(meta.lg&&!ex.lg)ex.lg=meta.lg;
    /* 架上这本的文件坏了或不见了，用备份里的补上 */
    if(file&&z.file(file)){const cf=fileBlob(await getFile(ex.id).catch(()=>null));if(!cf||!await canRead(cf)){await putBook(ex.id,await z.file(file).async('blob'));fixedN++}}
    if(M&&M.id===ex.id){merge(M,rr,false);if(B)await normLay(M,B).catch(()=>{})}await putMeta(ex);queuePush(ex,1500);nm++;continue}
-  if(file){const f=z.file(file);if(!f)throw new Error('备份里缺这个文件');await putBook(meta.id,await f.async('blob'))}else if(meta.type!=='sample')continue;
+  if(file){const f=z.file(file);if(!f)throw new Error('备份里缺这个文件');await putBook(meta.id,await f.async('blob'))}else if(meta.type!=='sample'){miss++;continue}
   if(coverFile&&z.file(coverFile))meta.cover=await shrinkCover({buf:await z.file(coverFile).async('arraybuffer'),type:coverType||''}).catch(()=>null);
   if(SYN&&PEERS.has(man.dev))meta.secs=0;else if(RS&&meta.key&&meta.secs)RS.secs[meta.key]=meta.secs;await putMeta(meta);undel(meta.key);queuePush(meta,1500);nb++}
-  catch(e){reportErr(e);const full=/Quota/i.test((e?.name||'')+(e?.message||''));lost.push([man.books[i]?.title||'未知的书',full?'手机存储空间不够':'备份里的这本读不出来：'+String(e?.message||e).slice(0,60)]);if(full){for(const b of man.books.slice(i+1))lost.push([b?.title||'未知的书','空间不够，没轮到']);break}}}
+  catch(e){reportErr(e);const full=/Quota/i.test((e?.name||'')+(e?.message||''));lost.push([man.books[i]?.title||'未知的书',full?'手机存储空间不够':'备份里的这本读不出来：'+String(e?.message||e).slice(0,60)]);if(full){if(bt)bt.full=true;rest(i+1,'空间不够，没轮到');break}}}
  if(RS){const a=jget('restored',{});const r0=a[man.dev]=a[man.dev]||{days:{},daybk:{},secs:{}},ad=(t,f)=>{for(const[k,n]of Object.entries(f))t[k]=(t[k]||0)+n};ad(r0.days,RS.days);ad(r0.secs,RS.secs);for(const[d,b]of Object.entries(RS.daybk))ad(r0.daybk[d]=r0.daybk[d]||{},b);jset('restored',a)}
  /* 架上的书都在这份备份里，就算备份过了，免得刚恢复完又催 */
- try{const has=new Set(man.books.flatMap(b=>b.file?[b.id,b.key]:[]).filter(Boolean)),now=(await allMeta()).filter(m=>m.type!=='sample');
-  if(+man.at>lastBk()&&+man.at<=Date.now()&&now.length&&now.every(m=>has.has(m.id)||has.has(m.key))){localStorage.setItem('shijuan.lastBackup',+man.at);localStorage.setItem('shijuan.lastBackupN',now.length);bkLine()}}catch(e){}
+ try{const hs=man.books.flatMap(b=>b.file?[b.id,b.key]:[]).filter(Boolean);bt?.has.push(...hs);const at=bt?bt.at:+man.at,has=new Set(bt?bt.has:hs),now=(await allMeta()).filter(m=>m.type!=='sample');
+  if(at>lastBk()&&at<=Date.now()&&now.length&&now.every(m=>has.has(m.id)||has.has(m.key))){localStorage.setItem('shijuan.lastBackup',at);localStorage.setItem('shijuan.lastBackupN',now.length);bkLine()}}catch(e){}
  busy(false);let st=false;if(man.settings)try{st=await restoreSet(man.settings)}catch(e){reportErr(e)}
- toast(`已恢复：新增 ${nb} 本，合并 ${nm} 本${fixedN?`，修好 ${fixedN} 本读不出的书`:''}${st?'，阅读设置也已换回':''}${lost.length?`；${lost.length} 本没恢复，腾出空间后再恢复一次即可`:''}`);renderShelf();uploadAll();if(lost.length)showImpErr(lost)}
+ if(bt)Object.assign(bt,{nb,nm,fixedN,miss});toast(`已恢复：新增 ${nb} 本，合并 ${nm} 本${fixedN?`，修好 ${fixedN} 本读不出的书`:''}${st?'，阅读设置也已换回':''}${lost.length?`；${lost.length} 本没恢复，再恢复一次即可补上`:''}${miss?`；${miss} 本没有书的文件，收进书架后再恢复一次`:''}`,...(miss?['知道了',()=>{}]:[]));renderShelf();uploadAll();if(lost.length)showImpErr(lost)}
 /* ---------- 互传与同步：同一 Wi-Fi 直传，或借网盘（WebDAV）中转 ----------
    每台设备只写自己那份记录（进度、划线、生词、读书时长、移出过的书），别的设备读来合并，谁也不会盖掉谁。
    书的文件按本传，传过的不再传。网盘与开服务要靠 App；网页版可以连到 App 上互传。 */
@@ -4398,7 +4466,7 @@ async function saveFile(name,blob){try{if(DESK?.fs&&await libReady(true)){const 
 
 /* App 里从“文件”、微信等“用青灯打开”的书，由原生代码放进收件箱，这里取来收下 */
 addEventListener('shijuan-saved',e=>{if(e.detail?.err)toast('没存成：'+e.detail.err)});
-window.shijuanInbox=async urls=>{try{if(!urls.length)return;window.__inbox=1;if(R.classList.contains('on'))closeBook();IMP.stop=false;const st={ok:0,dup:0,fail:[]};let last=null;
+window.shijuanInbox=async urls=>{try{if(!urls.length)return;window.__inbox=1;if(R.classList.contains('on'))closeBook();IMP.stop=false;RSP={};const st={ok:0,dup:0,fail:[]};let last=null;
  /* 一本一本取、一本一本收：文件夹里几百本也不会同时占着内存 */
  for(let i=0;i<urls.length;i++){const u=urls[i];const r=await fetch(u).catch(()=>null);if(!r||!r.ok)continue;const f=new File([await r.blob()],decodeURIComponent(u.split('/').pop().replace(/^\d+-/,'')));if(urls.length===1){await importFiles([f],{open:true});return}busy(true,`正在收书 · ${i+1} / ${urls.length}`);last=await importFiles([f],{silent:true,inner:true,stat:st})||last}
  busy(false);toast(`收下 ${st.ok} 本${st.dup?`，${st.dup} 本已在架上`:''}${st.fail.length?`，${st.fail.length} 本没收进来`:''}`,st.fail.length?'看看':null,()=>showImpErr(st.fail));renderShelf()}catch(e){busy(false);reportErr(e);toast('没能收下这本书：'+(e?.message||''))}};
