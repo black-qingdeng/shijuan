@@ -231,8 +231,9 @@ input[type=range]{flex:1;accent-color:var(--pink,var(--ink));height:44px;max-wid
 #busy{position:fixed;inset:0;z-index:95;display:none;place-items:center;align-content:center;gap:20px;background:color-mix(in srgb,var(--bg) 88%,transparent);font-size:15px;letter-spacing:.2em;color:var(--mute)}
 #busy.on{display:grid}
 #busy i{width:120px;height:1px;background:var(--line);justify-self:center;position:relative;overflow:hidden}
-#busy i::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:var(--ink);animation:slide 1.2s ease-in-out infinite}
-@keyframes slide{0%{left:-40%}100%{left:100%}}
+#busy i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:40%;background:var(--ink);will-change:transform;animation:slide 1.2s ease-in-out infinite}
+#busy.still i::after{animation:none;transform:none;width:var(--p,0%)}
+@keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 #selBtn{position:fixed;z-index:30;min-height:36px;min-width:36px;padding:0 14px;border-radius:999px;background:#1d1c1a;color:#f6f4ef;font-size:14px;letter-spacing:.1em;box-shadow:0 6px 18px -6px #0008}
 #selPop{position:fixed;z-index:31;width:min(360px,calc(100vw - 24px));background:var(--pbg,var(--bg));color:var(--pink,var(--ink));border:1px solid var(--pline,var(--line));border-radius:6px;box-shadow:0 18px 50px -18px #0006;padding:16px 18px 14px;font-size:15px;line-height:1.75}
 #selPop q{display:block;color:var(--pmute);font-size:13px;margin-bottom:8px;quotes:"「" "」";max-height:4.8em;overflow:hidden}
@@ -1072,7 +1073,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 
 <script>
 let SAFE=false;try{const n=+(localStorage.getItem('shijuan.bootFail')||0);SAFE=n>=2;localStorage.setItem('shijuan.bootFail',String(n+1));window.__boot0=n;const okB=()=>{try{localStorage.setItem('shijuan.bootFail','0')}catch(e){}};setTimeout(okB,12000);/* 自己切走、关掉的不算打不开 */addEventListener('pagehide',okB);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')okB()})}catch(e){}
-const BUILD='01-02 17:14:18';
+const BUILD='01-02 18:12:00';
 const ERRS=[];function reportErr(e){if(e==null)return;const m=String(e.message||e.reason&&e.reason.message||e.reason||e).slice(0,160);if(!m||m==='undefined'||m==='[object Object]')return;console.error(e);if(ERRS.includes(m))return;ERRS.push(m);const v=document.getElementById('verLine');if(v)v.dataset.err='出错：'+ERRS.join('；');try{verLine()}catch(x){}}
 addEventListener('error',e=>reportErr(e.error||e.message));addEventListener('unhandledrejection',e=>reportErr(e.reason));
 function verLine(){const v=document.getElementById('verLine');if(!v)return;v.textContent=(window.SHIJUAN_NATIVE?'青灯 App':window.SHIJUAN_STANDALONE?'青灯独立版':window.claude?'青灯 · Claude 版':'青灯网页版')+' · 版本 '+BUILD+(v.dataset.err?' · '+v.dataset.err:'')}
@@ -3969,7 +3970,7 @@ const BKPICK=()=>!window.SHIJUAN_NATIVE&&typeof window.showSaveFilePicker==='fun
 const BKPHONE=()=>!window.SHIJUAN_NATIVE&&(IOSDEV||matchMedia('(pointer:coarse)').matches);
 const bkShare=f=>{try{return BKPHONE()&&!BKPICK()&&!!navigator.canShare?.({files:[f]})}catch(e){return false}};
 const bkName=(i,of,bad)=>'青灯备份'+(of>1?`-第${i+1}份-共${of}份`:'')+(bad?'-不全':'')+'.zip';
-async function bkPlan(){const ms=(await allMeta()).filter(m=>m.type!=='sample').sort((a,b)=>(a.added||0)-(b.added||0)||(a.id<b.id?-1:1)),cap=BKPHONE()?300e6:3.5e9,parts=[];let p=null;
+async function bkPlan(){const ms=(await allMeta()).filter(m=>m.type!=='sample').sort((a,b)=>(a.added||0)-(b.added||0)||(a.id<b.id?-1:1)),cap=BKPHONE()?300e6:window.SHIJUAN_NATIVE&&!window.SHIJUAN_ANDROID?1e9/* iPhone 存之前要先抄一份，太大占双份空间 */:3.5e9,parts=[];let p=null;
  const bk=[];for(const m of ms){const n=await fileSize(m.id);bk.push({m,n});if(!p||(p.ids.length&&p.size+n>cap))parts.push(p={ids:[],size:0,k:''});p.ids.push(m.id);p.size+=n;p.k+=m.id+':'+n+'|'}
  for(const x of parts)x.sig=hash(x.k);
  BP.plan=parts;BP.n=ms.length;BP.sum=bk.reduce((a,x)=>a+x.n,0);BP.top=bk.sort((a,b)=>b.n-a.n).slice(0,3)}
@@ -4022,12 +4023,12 @@ async function bkSave(how){const c=BP.cur;if(!c||BP.nat||(c.wait&&how!=='down'))
  try{
   if(how==='share'){const p=navigator.share({files:[c.f]});c.wait=true;renderBk();await p;ask_(HAND)}
   else if(how==='pick'){c.wait=true;const h=await showSaveFilePicker({suggestedName:c.f.name,types:[{description:'青灯备份',accept:{'application/zip':['.zip']}}]});busy(true,'正在写入…');const w=await h.createWritable();await c.f.stream().pipeTo(w);const n=(await h.getFile()).size;if(n!==c.f.size)throw new Error('写进去的大小对不上');if(live()){bkDone(k,c.bad,c.at);toast(`已存好：${h.name}`)}}
-  else if(how==='nat'){/* App 只报「存了没有」，不说是哪个文件，所以一次只存一份 */BP.nat=true;busy(true,'正在存，文件大时要等一会儿，别关青灯…');
+  else if(how==='nat'){/* App 只报「存了没有」，不说是哪个文件，所以一次只存一份 */BP.nat=true;busy(true,'正在存，文件大时要等一会儿，别关青灯…');const pg=e=>{const p=Math.floor(e.detail.p*100)+'%';$('#busy').classList.add('still');$('#busy').style.setProperty('--p',p);$('#busyT').textContent=`正在存 ${p}，别关青灯…`};addEventListener('shijuan-saving',pg);c.pgOff=()=>{removeEventListener('shijuan-saving',pg);$('#busy').classList.remove('still')};
    const v=await new Promise(res=>{const h=e=>{removeEventListener('shijuan-saved',h);res(e.detail||{})};addEventListener('shijuan-saved',h);setTimeout(()=>{removeEventListener('shijuan-saved',h);res(null)},1800000);bkAnchor(c.f)});
    if(!v)ask_('等了很久没有回音，不知道存没存成。');else if(!v.ok)fail('还没有存。'+(v.err||''));else if(window.SHIJUAN_ANDROID){if(live())bkDone(k,c.bad,c.at)}else ask_(HAND)}
   else{bkAnchor(c.f);ask_(IOSDEV?'已交给浏览器下载，一般在「文件」App 的「下载」里。如果问你要不要下载，点「下载」，等它下完。':'已交给浏览器下载，一般在「下载」文件夹里，等它下完。')}
  }catch(e){fail(e?.name==='AbortError'?'取消了，还没有存。':`没存成：${e?.name==='NotAllowedError'&&how==='share'?'系统没有打开分享面板，请再点一次，或用「存到浏览器下载」':e?.message||e}`)}
- finally{if(how==='nat')BP.nat=false;if(how==='nat'||how==='pick')busy(false);if(c.tk===tk)c.wait=false}
+ finally{if(how==='nat'){BP.nat=false;c.pgOff?.()}if(how==='nat'||how==='pick')busy(false);if(c.tk===tk)c.wait=false}
  renderBk()}
 $('#bkp').addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b)return;const a=b.dataset.bp;
  if(a==='close')closePanels();else if(a==='pack')bkPack(b.dataset.k);else if(a==='yes'){const q=bkPend(b.dataset.k);bkDone(b.dataset.k,q?.bad,q?.at)}else if(a==='no'){bkPendSet(b.dataset.k,null);BP.msg={[b.dataset.k]:'那就重新打包，再存一次。'};renderBk()}else bkSave(a)});
