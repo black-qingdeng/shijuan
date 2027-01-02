@@ -191,7 +191,7 @@ button:focus-visible,input:focus-visible,label:focus-visible{outline:2px solid v
 .ic{font-size:14px;padding:0 10px;color:var(--pink);letter-spacing:.1em}
 .ic.on{color:#b8352a}
 input[type=range]{flex:1;accent-color:var(--pink,var(--ink));height:44px;max-width:640px}
-.scrim{position:fixed;inset:0;z-index:20;background:#0e0d0b4d;display:none}
+.scrim{position:fixed;inset:0;z-index:20;background:#0e0d0b4d;display:none}.scrim.top{z-index:60}
 .scrim.on{display:block}
 .panel{position:fixed;z-index:21;background:var(--pbg,var(--bg));color:var(--pink,var(--ink));box-shadow:0 10px 60px #0003;display:none;flex-direction:column}
 .panel.on{display:flex}
@@ -369,7 +369,7 @@ html.mac.inapp .chrome.top{padding-left:84px}
 #bookPop .row2{display:flex;justify-content:space-between;align-items:center}
 #bpDel{color:var(--accent);padding:0 2px}
 #dlgIn{font-size:16px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;border-radius:0}
-#finder,#dups,#impErr,#vocp{top:0;right:0;bottom:0;width:min(560px,100vw);padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink)}
+#finder,#dups,#impErr,#vocp,#linkp{z-index:41;top:0;right:0;bottom:0;width:min(560px,100vw);padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink)}
 .fh{display:flex;align-items:center;gap:10px;padding:14px 16px 10px 20px;border-bottom:1px solid var(--line)}
 .fh>b{font-size:17px;letter-spacing:.24em;font-weight:600}
 .ftabs{display:flex;gap:4px;flex:1;overflow-x:auto}.ftabs button{font-size:14px;color:var(--mute);padding:0 11px;border-radius:999px;min-height:36px;white-space:nowrap}
@@ -387,6 +387,10 @@ html.mac.inapp .chrome.top{padding-left:84px}
 .fb .fin{display:block;width:100%;font-size:16px;padding:9px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;margin:6px 0;border-radius:0;color:inherit}
 .fb .hint2{color:var(--mute);font-size:13px;line-height:1.85}
 .fb .btn{margin-top:10px}
+#linkp h4{margin:0 0 6px;font-size:15px;font-weight:600;letter-spacing:.12em}#lkDav,#lkDev{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+#linkp .lkb{display:flex;flex-wrap:wrap;gap:0 10px}#linkp .hint2{margin:6px 0;overflow-wrap:anywhere}.lkbig,.lkres{margin:8px 0;font-size:15.5px;line-height:1.75}
+.lkcode{margin:10px 0 2px;font:600 34px/1.3 "EB Garamond",Georgia,serif;letter-spacing:.14em;font-variant-numeric:lining-nums tabular-nums}.lkad{margin:0 0 8px;font-size:16px;font-variant-numeric:lining-nums}
+.lkck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;font-size:15px;line-height:1.6}.lkck input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--ink)}.lkgone summary{padding:14px 0 6px;color:var(--mute);font-size:13.5px;cursor:pointer}.lkck small{display:block;color:var(--mute);font-size:12.5px}
 #bookPop .row2+.row2{margin-top:4px}#bpPriv{padding:0 2px;color:var(--mute)}
 .cats .lock{color:var(--mute)}
 /* —— 精修：统一圆角、收字距、落地阴影、细节层次 —— */
@@ -872,7 +876,7 @@ html.fold #cont:empty::before{content:"收一本书进来，就从这里接着�
  html.fold .shr .find{flex:1}
  html.fold .rec .dash{padding-bottom:18px}
  /* 目录占左边一屏；设置占右边一屏，正文不蒙不糊，边调边看 */
- html.fold #drawer{width:50vw}
+ html.fold #drawer,html.fold #linkp{width:50vw}
  html.fold #sheet{left:auto;right:0;top:0;bottom:0;transform:none;width:50vw;max-height:none;border-radius:0;padding:calc(18px + env(safe-area-inset-top)) 26px calc(24px + env(safe-area-inset-bottom)) 30px;box-shadow:-1px 0 0 var(--pline,var(--line)),-18px 0 50px -30px #0006}
  html.fold #scrim.see{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
@@ -903,7 +907,7 @@ html.fold #cont:empty::before{content:"收一本书进来，就从这里接着�
  html.fold #shelf>div#home{grid-column:1;grid-row:3;position:sticky;top:10px;align-self:start;padding:0 30px}
  html.fold #shelf>main{grid-column:2;grid-row:3;min-width:0;width:100%;max-width:none;margin:0;padding:0 30px 40px}
  html.fold #home>.recent,html.fold #home>#gjNow{display:none}
- html.fold #drawer,html.fold #sheet{width:33.333vw}
+ html.fold #drawer,html.fold #sheet,html.fold #linkp{width:33.333vw}
  html.fold .hero{grid-template-columns:minmax(0,1fr)!important;justify-items:start;gap:26px!important;padding:12px 0 22px!important}
  html.fold .dash{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 48px}
  html.fold .dash>:first-child{grid-column:1/-1}
@@ -960,7 +964,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 <div id="shelf">
  <header class="top wrap">
   <div class="mark"><span class="seal" aria-hidden="true">灯</span><span>青灯</span></div>
-  <div class="acts"><span id="sync"><i></i><span>仅存本机</span></span><button class="btn ghost" id="bFind">找书</button><button class="btn ghost" id="bInstall" hidden>安装为应用</button><button class="btn ghost" id="bLib" hidden>书库文件夹</button><button class="btn ghost thm" id="bTheme" aria-label="切换到夜间">夜</button><label class="btn" for="file" tabindex="0">收书</label><input id="file" type="file" multiple hidden><input id="dir" type="file" webkitdirectory multiple hidden></div>
+  <div class="acts"><span id="sync"><i></i><span>仅存本机</span></span><button class="btn ghost" id="bLink" hidden>互传</button><button class="btn ghost" id="bFind">找书</button><button class="btn ghost" id="bInstall" hidden>安装为应用</button><button class="btn ghost" id="bLib" hidden>书库文件夹</button><button class="btn ghost thm" id="bTheme" aria-label="切换到夜间">夜</button><label class="btn" for="file" tabindex="0">收书</label><input id="file" type="file" multiple hidden><input id="dir" type="file" webkitdirectory multiple hidden></div>
  </header>
  <nav class="tabbar" id="tabbar" aria-label="页面">
   <button data-pg="now" aria-label="在读"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>在读</span></button>
@@ -1050,6 +1054,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 <div id="selBar" hidden><span id="selHl"><button class="dot" data-c="0" aria-label="黄色划线"><i style="background:#ecc94b"></i></button><button class="dot" data-c="1" aria-label="绿色划线"><i style="background:#8cc274"></i></button><button class="dot" data-c="2" aria-label="蓝色划线"><i style="background:#6fa3d6"></i></button><button class="dot" data-c="3" aria-label="红色划线"><i style="background:#de7565"></i></button><span class="sep"></span><button data-a="note">笔记</button></span><span id="selAi"><button data-a="tr">译</button><button data-a="dict">词典</button><button data-a="ex">释义</button><button data-a="word">生词</button></span></div>
 <section class="panel" id="impErr" aria-label="没收进来的书"><div class="fh"><b style="flex:1">没收进来的书</b><button class="ic" id="ieClose">关闭</button></div><div class="fb" id="ieBody"></div></section>
 <section class="panel" id="dups" aria-label="查重"><div class="fh"><b style="flex:1">查重</b><button class="ic" id="dClose">关闭</button></div><div class="fb" id="dBody"></div></section>
+<section class="panel" id="linkp" aria-label="互传与同步"><div class="fh"><b style="flex:1">互传与同步</b><button class="ic" data-lk="close">关闭</button></div><div class="fb"><div id="lkWifi"></div><div id="lkDav"></div><div id="lkDev"></div></div></section>
 <section class="panel" id="vocp" aria-label="生词本"><div class="fh"><b style="flex:1">生词本</b><button class="ic" id="vClose">关闭</button></div><div class="fb" id="vBody"></div></section>
 <section class="panel" id="finder" aria-label="找书"><div class="fh"><b>找书</b><div class="ftabs"><button data-ft="search">搜书</button><button data-ft="url">网址收书</button><button data-ft="src">书源</button></div><button class="ic" id="fClose">关闭</button></div><div class="fb" id="fBody"></div></section>
 <section class="panel" id="finish" role="dialog" aria-label="读完了"><p class="fk">读完了</p><b id="fnT"></b><p class="stat" id="fnA"></p><div class="fns" id="fnS"></div><p class="fnr" id="fnR"></p><div class="acts"><button class="btn ghost" id="fnRev">写一句读后感</button><button class="btn" id="fnBack">回到书架</button></div></section>
@@ -1062,7 +1067,7 @@ var q=matchMedia('(prefers-color-scheme: dark)');q.addEventListener&&q.addEventL
 
 <script>
 let SAFE=false;try{const n=+(localStorage.getItem('shijuan.bootFail')||0);SAFE=n>=2;localStorage.setItem('shijuan.bootFail',String(n+1));window.__boot0=n;const okB=()=>{try{localStorage.setItem('shijuan.bootFail','0')}catch(e){}};setTimeout(okB,12000);/* 自己切走、关掉的不算打不开 */addEventListener('pagehide',okB);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')okB()})}catch(e){}
-const BUILD='12-30 15:15:00';
+const BUILD='01-02 10:25:50';
 const ERRS=[];function reportErr(e){if(e==null)return;const m=String(e.message||e.reason&&e.reason.message||e.reason||e).slice(0,160);if(!m||m==='undefined'||m==='[object Object]')return;console.error(e);if(ERRS.includes(m))return;ERRS.push(m);const v=document.getElementById('verLine');if(v)v.dataset.err='出错：'+ERRS.join('；');try{verLine()}catch(x){}}
 addEventListener('error',e=>reportErr(e.error||e.message));addEventListener('unhandledrejection',e=>reportErr(e.reason));
 function verLine(){const v=document.getElementById('verLine');if(!v)return;v.textContent=(window.SHIJUAN_NATIVE?'青灯 App':window.SHIJUAN_STANDALONE?'青灯独立版':window.claude?'青灯 · Claude 版':'青灯网页版')+' · 版本 '+BUILD+(v.dataset.err?' · '+v.dataset.err:'')}
@@ -1111,13 +1116,19 @@ async function op(store,mode,fn,retry=true){let d=null;if(!IDBMEM){let er=null;f
   if(/Quota/i.test(nm)&&Date.now()-quotaTold>20000){quotaTold=Date.now();try{toast('手机存储空间不够，这次没存进去。清理一下空间再试')}catch(x){}}
   throw e}}
 const allMeta=()=>op('meta','readonly',s=>s.getAll()).then(r=>r||[]);
+/* 移出过的书（别的设备据此来问）、问过说要留的、不想在这台看到的 */
+const SYN=STANDALONE&&!window.claude,jget0=k=>{try{return JSON.parse(localStorage.getItem('shijuan.'+k)||'{}')||{}}catch(e){return{}}},keepMap=(k,o)=>{const lim=Date.now()-400*86400000;for(const x in o)if((o[x]?.t||o[x])<lim)delete o[x];try{localStorage.setItem('shijuan.'+k,JSON.stringify(o))}catch(e){}};
+const DELS=jget0('dels'),KEEPS=jget0('keeps'),HIDE=jget0('hide');let PDBK={};
+const undel=k=>{if(DELS[k]){delete DELS[k];keepMap('dels',DELS)}if(HIDE[k]){delete HIDE[k];keepMap('hide',HIDE)}};
 const putMeta=o=>op('meta','readwrite',s=>s.put(o));
+/* 就地改一条记录：取、改、存在同一次里做完，不会拿旧的盖掉新的，也不会把刚删的写回来 */
+const metaTx=async(id,fn)=>{if(IDBMEM){const m=mem.meta.get(id);if(m)fn(m);return}await op('meta','readwrite',s=>{const q=s.get(id);q.onsuccess=()=>{const m=q.result;if(m&&fn(m))s.put(m)};return q})};
 const getFile=id=>op('files','readonly',s=>s.get(id));
 const putFile=o=>op('files','readwrite',s=>s.put(o));
 /* 书的文件存成 Blob：手机把它放在存储空间里，要用哪段才读哪段，不必整本搬进运行内存 */
 const fileBlob=f=>f?(f.blob||(f.buf?new Blob([f.buf]):null)):null;
 const fileBuf=async f=>f?(f.buf||(f.blob?await f.blob.arrayBuffer():null)):null;
-async function putBook(id,blob){try{await putFile({id,blob,size:blob.size})}catch(e){await putFile({id,buf:await blob.arrayBuffer()})}}
+async function putBook(id,blob){SZ.delete(id);try{await putFile({id,blob,size:blob.size})}catch(e){await putFile({id,buf:await blob.arrayBuffer()})}}
 async function fpBlob(b){const n=b.size;let h=2166136261;const st=Math.max(1,Math.floor(n/65536)),CS=Math.max(st,Math.floor(4194304/st)*st);
  for(let off=0;off<n;off+=CS){const u=new Uint8Array(await b.slice(off,Math.min(n,off+CS)).arrayBuffer());for(let j=0;j<u.length;j+=st){h^=u[j];h=Math.imul(h,16777619)}}
  return 'k'+(h>>>0).toString(36)+n.toString(36)}
@@ -1126,14 +1137,15 @@ async function fixFiles(){if(fileFixing)return;try{if(localStorage.getItem('shij
  try{const ids=await op('files','readonly',s=>s.getAllKeys())||[];for(const id of ids){if(R.classList.contains('on')){await new Promise(r=>setTimeout(r,4000));continue}
    const f=await getFile(id);if(f&&f.buf&&!f.blob){try{await putFile({id,blob:new Blob([f.buf]),size:f.buf.byteLength})}catch(e){break}}await new Promise(r=>setTimeout(r,80))}
   try{localStorage.setItem('shijuan.fileV','2')}catch(e){}}catch(e){reportErr(e)}finally{fileFixing=false}}
-const delBook=async id=>{await op('meta','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id))};
+const delBook=async id=>{if(SYN)try{const m=await op('meta','readonly',s=>s.get(id));if(m?.key&&m.type!=='sample'){DELS[m.key]={t:Date.now(),n:String(m.title||'').slice(0,80)};keepMap('dels',DELS);synDirty()}}catch(e){}await op('meta','readwrite',s=>s.delete(id));await op('files','readwrite',s=>s.delete(id))};
 
 /* ---------- 小工具 ---------- */
 let tt;
 function toast(m,act,fn){const t=$('#toast');t.textContent='';const s=document.createElement('span');s.textContent=m;t.append(s);if(act){const b=document.createElement('button');b.textContent=act;b.onclick=()=>{t.classList.remove('on','act');fn()};t.append(b)}t.classList.add('on');t.classList.toggle('act',!!act);clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on','act'),act?9000:2600)}
 /* 离线版：后台取好了新版本（由 sw.js 通知） */
 addEventListener('shijuan-update',()=>toast('新版本已备好','刷新',()=>{try{localStorage.removeItem('shijuan.bootFail')}catch(e){}location.reload()}));
-function ask(msg){return new Promise(res=>{$('#dlgMsg').textContent=msg;$('#dlg').classList.add('on');$('#scrim').classList.remove('see');$('#scrim').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');$('#scrim').classList.toggle('on',!!document.querySelector('.panel.on'));$('#scrim').classList.toggle('see',$('#sheet').classList.contains('on'));$('#dlgYes').onclick=$('#dlgNo').onclick=null;res(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)})}
+const dlgDrop=()=>{if($('#dlg').classList.contains('on'))$('#dlgNo').click()};new MutationObserver(()=>$('#scrim').classList.toggle('top',$('#dlg').classList.contains('on'))).observe($('#dlg'),{attributes:true,attributeFilter:['class']});
+function ask(msg){dlgDrop();return new Promise(res=>{$('#dlgMsg').textContent=msg;$('#dlg').classList.add('on');$('#scrim').classList.remove('see');$('#scrim').classList.add('on');const done=v=>{$('#dlg').classList.remove('on');$('#scrim').classList.toggle('on',!!document.querySelector('.panel.on'));$('#scrim').classList.toggle('see',$('#sheet').classList.contains('on'));$('#dlgYes').onclick=$('#dlgNo').onclick=null;res(v)};$('#dlgYes').onclick=()=>done(true);$('#dlgNo').onclick=()=>done(false)})}
 const busy=(on,t)=>{$('#busy').classList.toggle('on',on);$('#busyT').textContent=t||'正在装帧…'};
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 function fp(buf){const u=new Uint8Array(buf);let h=2166136261;const st=Math.max(1,Math.floor(u.length/65536));for(let i=0;i<u.length;i+=st){h^=u[i];h=Math.imul(h,16777619)}return 'k'+(h>>>0).toString(36)+u.length.toString(36)}
@@ -1867,7 +1879,7 @@ async function importFiles(list,opt={}){
   if(type==='txt'){const mt=base.match(/^《(.+?)》\s*(?:(?:作者)?[:：_\-—\s]+)?(.*)$/)||base.match(/^(.+?)\s*(?:[_—-]|作者[:：])\s*(.+)$/);if(mt&&!/^《|作者[:：]/.test(base)&&(mt[2].length>(/^[\x20-\x7e]+$/.test(mt[2])?30:12)||/\d|第.+[部卷册集章季]|[上中下][部卷册]?$|笔记/.test(mt[2]))){title=base}else if(mt){title=mt[1];author=(mt[2]||'').replace(/^作者[:：]/,'').trim();if(/^(精校|全本|全集|足本|完整|校对|修订|典藏|无删|未删|最新|txt)/i.test(author))author=''}}
   const m={id:'b'+hash(f.name+f.size+key),key,type,title,author,added:Date.now(),last:0,pos:{ch:0,frac:0,...(b.raw?{r:1}:{})},posT:0,bms:[],secs:0,nch:b.chapters.length,cover:b.cover||null};if(b.pw)m.pw=b.pw;
   const r=SY.remote.get(key);if(r)merge(m,r,false);
-  if(tok.dead)return;await putBook(m.id,f instanceof Blob?f:new Blob([buf]));buf=null;if(tok.dead){await op('files','readwrite',s=>s.delete(m.id)).catch(()=>{});return}await putMeta(m);if(m.id!=='sample'&&metas.some(x=>{if(x.id==='sample'||!dupT(x.title)||dupT(x.title)!==dupT(m.title))return false;const a=dupA(x.author),b=dupA(m.author);return !a||!b||a===b||a.includes(b)||b.includes(a)}))st.same=(st.same||0)+1;metas.push(m);st.ok++;lastM=m;queuePush(m);queueUpload(m);wantDone(m.title);if(!opt.fromLib&&DESK?.fs)libCopy(f.name,buf||await f.arrayBuffer());
+  if(tok.dead)return;await putBook(m.id,f instanceof Blob?f:new Blob([buf]));buf=null;if(tok.dead){await op('files','readwrite',s=>s.delete(m.id)).catch(()=>{});return}await putMeta(m);undel(m.key);if(m.id!=='sample'&&metas.some(x=>{if(x.id==='sample'||!dupT(x.title)||dupT(x.title)!==dupT(m.title))return false;const a=dupA(x.author),b=dupA(m.author);return !a||!b||a===b||a.includes(b)||b.includes(a)}))st.same=(st.same||0)+1;metas.push(m);st.ok++;lastM=m;queuePush(m);queueUpload(m);wantDone(m.title);if(!opt.fromLib&&DESK?.fs)libCopy(f.name,buf||await f.arrayBuffer());
   }catch(e){console.error(e);const why=impWhy(e);if(many)st.fail.push([nm,why]);else toast(`《${f.name}》未能打开：${why}`)}})().then(()=>true);
   const done=await Promise.race([job,
    new Promise(r=>{IMP.cut=()=>r(false);iv=setInterval(()=>{if(!tok.free&&!IMP.asking&&Date.now()-t0-(IMP.waited-w0)>lim)r(false)},1000)})]);
@@ -1938,19 +1950,23 @@ async function initSync(){
   applyRemote();
  },()=>{clearTimeout(tm);setSync('err');SY.col=null});
 }
+/* 正读着，别处读到了另一处：问一声要不要跳过去。以打开或切回来那一刻为准，刚翻过一页也照样问 */
+let jumpT=0,BASE={id:'',posT:0};
+function jumpTo(p){if(!M||!B)return;M.pos=posCopy(p.pos);M.posT=Date.now();M.chTitle=p.chTitle;const m1=M;normLay(M,B).catch(()=>{}).then(()=>{if(M===m1)turn(()=>loadCh(Math.min(M.pos.ch||0,B.chapters.length-1),{frac:M.pos.frac||0,off:M.pos.o,d:M.pos.d,touch:false})).then(()=>{save();queuePush(M,0)})})}
+function jumpAsk(r){if(!R.classList.contains('on')||BASE.id!==M.id||!r.pos||!(r.posT>BASE.posT)||r.posT===jumpT)return;const a=r.pos,b=M.pos||{};if((a.ch||0)===(b.ch||0)&&Math.abs((a.frac||0)-(b.frac||0))<.02)return;jumpT=r.posT;const p={pos:posCopy(r.pos),chTitle:r.chTitle},m1=M;toast(`别的设备读到了${r.chTitle?'「'+String(r.chTitle).slice(0,16)+'」':'另一处'}`,'跳过去',()=>{if(M===m1)jumpTo(p)})}
 async function applyRemote(){
- const ms=await allMeta();
+ if(SYN&&!PEERS.size)return;const ms=await allMeta();
  for(const m of ms){const r=m.key&&SY.remote.get(m.key);if(!r)continue;
-  const open=M&&M.id===m.id;const res=merge(m,r,open);
+  const open=M&&M.id===m.id;if(SYN&&open)jumpAsk(r);const res=merge(m,r,open);
   if(open){const r2=merge(M,r,true);if(r2.changed){const b0=B;normLay(M,B).catch(()=>{}).then(()=>{if(B===b0&&B){refreshAllHl();show(false);posO()}})}
    }
-  else if(res.changed)await putMeta(m)}
+  else if(res.changed){if(SYN)await metaTx(m.id,x=>merge(x,r,false).changed);else await putMeta(m)}}
  const rw=SY.remote.get('_want');if(rw&&Array.isArray(rw.items)){const nw=mergeById(WANT,rw.items);if(JSON.stringify(nw)!==JSON.stringify(WANT)){WANT=nw;try{localStorage.setItem('shijuan.want',JSON.stringify(WANT))}catch(e){}}}
  const rv=SY.remote.get('_vocab');if(rv&&Array.isArray(rv.cards)){const nv=mergeById(VOC,rv.cards);if(JSON.stringify(nv)!==JSON.stringify(VOC)){VOC=nv;try{localStorage.setItem('shijuan.vocab',JSON.stringify(VOC))}catch(e){}}}
  const rc=SY.remote.get('_cats');if(rc&&Array.isArray(rc.list)&&(rc.t||0)>catsT){CATS=rc.list.map(String);catsT=rc.t;try{localStorage.setItem('shijuan.cats',JSON.stringify(CATS));localStorage.setItem('shijuan.catsT',catsT)}catch(e){}}
  if(!R.classList.contains('on'))renderShelf();
 }
-function queuePush(m,delay=2000){if(!SY.col||!m||!m.key)return;clearTimeout(SY.timers[m.key]);SY.timers[m.key]=setTimeout(()=>pushNow(m.key),delay)}
+function queuePush(m,delay=2000){synDirty(delay);if(!SY.col||!m||!m.key)return;clearTimeout(SY.timers[m.key]);SY.timers[m.key]=setTimeout(()=>pushNow(m.key),delay)}
 async function flushAll(){for(const m of await allMeta())if(m.key)pushNow(m.key);uploadAll();pushSide('_vocab',0);pushSide('_stats',0);pushSide('_cats',0);pushSide('_want',0)}
 async function pushNow(key){
  if(!SY.col||!SY.ready)return;
@@ -2012,7 +2028,7 @@ async function renderShelf(){
  ms.sort((a,b)=>(b.last||0)-(a.last||0)||(b.added||0)-(a.added||0));
  setTimeout(()=>bkTip(ms).catch(reportErr),0);
  const keys=new Set(ms.map(m=>m.key));
- ghosts=[...SY.remote.values()].filter(r=>r&&r.key&&!keys.has(r.key)&&!(r.key==='sample'&&gone)).map(r=>({id:'g:'+r.key,key:r.key,title:String(r.title||'无题'),author:String(r.author||''),type:String(r.kind||''),pos:r.pos||{ch:0,frac:0},nch:+r.nch||0,last:+r.posT||0,chTitle:String(r.chTitle||''),asset:r.asset&&r.asset.id?{id:String(r.asset.id),b64:!!r.asset.b64}:null,tags:Array.isArray(r.tags)?r.tags.map(String):[],doneAt:+r.doneAt||0,doneT:+r.doneT||0,ghost:true}));
+ ghosts=[...SY.remote.values()].filter(r=>r&&r.key&&!keys.has(r.key)&&!(r.key==='sample'&&gone)&&!(SYN&&ghostOff(r))).map(r=>({id:'g:'+r.key,key:r.key,title:String(r.title||'无题'),author:String(r.author||''),type:String(r.kind||''),pos:r.pos||{ch:0,frac:0},nch:+r.nch||0,last:+r.posT||0,chTitle:String(r.chTitle||''),asset:r.asset&&r.asset.id?{id:String(r.asset.id),b64:!!r.asset.b64}:null,tags:Array.isArray(r.tags)?r.tags.map(String):[],doneAt:+r.doneAt||0,doneT:+r.doneT||0,ghost:true}));
  const isPriv=m=>(m.tags||[]).includes('私密');PRIVN=[...ms,...ghosts].filter(isPriv).length;if(!PRIV){ms=ms.filter(m=>!isPriv(m));ghosts=ghosts.filter(m=>!isPriv(m))}
  const secs=ms.reduce((s,m)=>s+(m.secs||0)+(m.secsOther||0),0);
  $('#stat').textContent=ms.length;
@@ -2084,14 +2100,14 @@ $('#shelf').addEventListener('click',async e=>{
  if(e.target.closest('#bSort')){VIEW.sort={recent:'added',added:'title',title:'recent'}[VIEW.sort]||'recent';saveView();renderShelf();return}
  const o=e.target.closest('[data-open]');
  if(o){const id=o.dataset.open;
-  if(id.startsWith('g:')){const gh=ghosts.find(x=>x.id===id);if(gh&&gh.key==='sample'){try{localStorage.removeItem('shijuan.nosample')}catch(e2){}renderShelf();return}if(gh&&gh.asset){fetchBook(gh);return}toast(`请选这台设备上《${gh?gh.title:''}》的文件，进度会自动接上`);$('#file').click();return}
+  if(id.startsWith('g:')){const gh=ghosts.find(x=>x.id===id);if(gh&&gh.key==='sample'){try{localStorage.removeItem('shijuan.nosample')}catch(e2){}renderShelf();return}if(gh&&String(gh.asset?.id||'').startsWith('dav:')){davFetch(gh);return}if(gh&&gh.asset){fetchBook(gh);return}if(SYN&&gh){toast(`《${gh.title}》还在「${SY.remote.get(gh.key)?.from?.[0]||'另一台设备'}」上，用 Wi-Fi 互传取过来`,'去互传',openLink);return}toast(`请选这台设备上《${gh?gh.title:''}》的文件，进度会自动接上`);$('#file').click();return}
   openBook(shelfMetas.find(m=>m.id===id));return}
  const mb=e.target.closest('[data-menu]');if(mb){openBookPop(mb.dataset.menu,mb);return}
 });
 async function removeBook(id){
- if(id.startsWith('g:')){const gh=ghosts.find(x=>x.id===id);if(gh&&await ask(`从云端删去《${gh.title}》${gh.asset?'（连同书的文件）':''}以及它的进度与书签？各台设备都会一并忘记，无法恢复。`)){try{if(gh.asset&&ASSETS)await ASSETS.delete(gh.asset.id).catch(()=>{});await SY.col.doc(gh.key).delete()}catch(e2){toast('暂时删不掉，稍后再试')}}return}
+ if(id.startsWith('g:')){const gh=ghosts.find(x=>x.id===id);if(SYN){if(gh&&await ask(`《${gh.title}》不在这台设备上，以后在这里不再显示它？别的设备不受影响。`)){HIDE[gh.key]=Date.now();keepMap('hide',HIDE);renderShelf()}return}if(gh&&await ask(`从云端删去《${gh.title}》${gh.asset?'（连同书的文件）':''}以及它的进度与书签？各台设备都会一并忘记，无法恢复。`)){try{if(gh.asset&&ASSETS)await ASSETS.delete(gh.asset.id).catch(()=>{});await SY.col.doc(gh.key).delete()}catch(e2){toast('暂时删不掉，稍后再试')}}return}
  const m=shelfMetas.find(x=>x.id===id);
- if(m&&await ask(`将《${m.title}》移出这台设备的书架？其他设备上的进度与书签不受影响。`)){await delBook(m.id);if(m.id==='sample'){try{localStorage.setItem('shijuan.nosample','1')}catch(e2){}}toast('已移出');renderShelf()}
+ if(m&&await ask(`将《${m.title}》移出这台设备的书架？${SYN&&PEERS.size?'别的设备会问一声，不会直接跟着删。':'其他设备上的进度与书签不受影响。'}`)){await delBook(m.id);if(m.id==='sample'){try{localStorage.setItem('shijuan.nosample','1')}catch(e2){}}toast('已移出');renderShelf()}
 }
 
 /* ---------- 阅读器 ---------- */
@@ -2112,7 +2128,7 @@ async function openBook(m){
    if(!m.key){m.key=await fpBlob(fileBlob(f))}
    B=await parseAny(m.type,m.type==='pdf'?fileBlob(f):await fileBuf(f),m.title,m.pw,m.raw===undefined?undefined:!!m.raw);if(B.pw&&B.pw!==m.pw)m.pw=B.pw}
   M=m;M.nch=B.chapters.length;try{localStorage.setItem('shijuan.open',JSON.stringify({id:m.id,t:Date.now()}))}catch(e){}$('#bConv').hidden=m.type!=='pdf';$('#bZoom').hidden=!B.fixed;$('#bConv').textContent=m.textVer?'文字版':'转文字';$('#bTts').hidden=!!B.fixed;
-  const r=SY.remote.get(M.key);const before=M.posT||0;if(r)merge(M,r,false);await normLay(M,B).catch(e=>console.error(e));
+  const r=SY.remote.get(M.key);const before=M.posT||0,old={pos:posCopy(M.pos||{}),chTitle:M.chTitle||''};if(r)merge(M,r,false);BASE={id:M.id,posT:M.posT||0};if(davOn()&&Date.now()-DV.pull>20000)davSync();/* 连载：别处读到的章节这里还没有，先记着，等取了新章节再回到那里 */let far=null;if(SYN&&M.lg){if((+M.pos?.ch||0)>=B.chapters.length)far=M.far={pos:posCopy(M.pos),posT:M.posT,chTitle:M.chTitle};else if(M.far&&M.far.pos.ch<B.chapters.length){if((M.posT||0)<=M.far.posT){M.pos=posCopy(M.far.pos);M.chTitle=M.far.chTitle}delete M.far}}await normLay(M,B).catch(e=>console.error(e));
   R.classList.add('on');R.classList.remove('ui');document.body.style.overflow='hidden';document.documentElement.classList.add('reading');
   $('#rhBook').textContent=m.title;$('#cTitle').textContent=m.title;$('#dTitle').textContent=m.title;$('#dAuthor').textContent=m.author||'';
 
@@ -2122,7 +2138,8 @@ async function openBook(m){
   if(B.note&&M.rawTold!==B.note){M.rawTold=B.note;const js=B.note==='js';setTimeout(()=>{if(M===m)toast(js?'这个网页要靠脚本才能排出原样，青灯不运行书里的脚本，样子会和浏览器里不同':'有些网上的样式这次没取到，联网后重新打开会更像原版')},900)}
   M.last=Date.now();save();wake();
   if(m.type==='pdf'&&!m.textVer&&!m.convHint){m.convHint=1;save();setTimeout(()=>{if(M===m)toast('PDF 字小难读？可以转为文字版，自由排版','转为文字版',pdfReflow)},900)}
-  if((M.posT||0)>before&&before)toast('已接上他处的进度');
+  if(far){const u=upOf(m.key);toast(`别的设备读到了第 ${far.pos.ch+1} 章，这里只有 ${B.chapters.length} 章`,u&&u.n>(m.lg.n||0)?'取新章节':'更新章节',async()=>{closeBook();const x=(await allMeta()).find(y=>y.id===m.id);if(u&&u.n>(m.lg.n||0))davFetch({key:m.key,title:m.title,asset:{id:'dav:'+u.f}});else lgUpdate(x)})}
+  else if((M.posT||0)>before&&before){if(SYN){const m1=M;toast('已接上他处的进度','回到原处',()=>{if(M===m1)jumpTo(old)})}else toast('已接上他处的进度')}
  }catch(e){console.error(e);toast('打不开这本书：'+e.message);closeBook()}
  busy(false);
 }
@@ -2452,7 +2469,7 @@ $('#bMark').onclick=()=>{M.bms=M.bms||[];const here=b=>sc()?Math.abs(b.frac-M.po
 /* 抽屉：目录 / 书签 / 搜索 */
 let tab='toc',hits=[],searchTxt=[];
 function openPanel(id){closePanels();$(id).classList.add('on');$('#scrim').classList.add('on');$('#scrim').classList.toggle('see',id==='#sheet')}
-function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$('#scrim').classList.remove('on','see');if(R.classList.contains('on'))quiet()}
+function closePanels(){dlgDrop();document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));$('#scrim').classList.remove('on','see');if(R.classList.contains('on'))quiet()}
 $('#scrim').onclick=()=>{if($('#dlg').classList.contains('on'))$('#dlgNo').click();else closePanels()};
 $('#bToc').onclick=()=>{openPanel('#drawer');setTab(tab)};
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$('#sform').hidden=t!=='find';renderList();if(t==='find')setTimeout(()=>$('#sq').focus(),50);else if(t==='toc')$('#list .cur')?.scrollIntoView({block:'center'})}
@@ -2792,6 +2809,8 @@ const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${St
 let DAYBK={};try{DAYBK=JSON.parse(localStorage.getItem('shijuan.daybk')||'{}')||{}}catch(e){DAYBK={}}
 function addSecs(n){const k=dkey(new Date());DAYS[k]=(DAYS[k]||0)+n;try{localStorage.setItem('shijuan.days',JSON.stringify(DAYS))}catch(e){lsFail()}
  if(M){const b=M.key||M.id;(DAYBK[k]=DAYBK[k]||{})[b]=(DAYBK[k][b]||0)+n;const ks=Object.keys(DAYBK).sort();while(ks.length>420)delete DAYBK[ks.shift()];try{localStorage.setItem('shijuan.daybk',JSON.stringify(DAYBK))}catch(e){lsFail()}}}
+/* 某一天读过哪些书：这台的加上别处的 */
+const dbkOf=k=>{const o={...(DAYBK[k]||{})};for(const[b,n]of Object.entries(PDBK[k]||{}))o[b]=(o[b]||0)+n;return o};
 function dayTotals(){const out={...DAYS};const rd=SY.remote.get('_stats')?.days;if(rd&&typeof rd==='object')for(const [k,v] of Object.entries(rd))if(v&&typeof v==='object')for(const [d,n] of Object.entries(v))if(d!==DEV)out[k]=(out[k]||0)+(+n||0);return out}
 function renderDash(all=[]){const tot=dayTotals(),today=new Date();today.setHours(0,0,0,0);const W=20,start=new Date(today);start.setDate(start.getDate()-((today.getDay()+6)%7)-(W-1)*7);
  let cells='',sum=0,week=0;const wkStart=new Date(today);wkStart.setDate(today.getDate()-((today.getDay()+6)%7));
@@ -2807,7 +2826,7 @@ function renderDash(all=[]){const tot=dayTotals(),today=new Date();today.setHour
  $('#dash').innerHTML=`<div class="px"><h3>读书日历</h3><p class="sub">${streak?`连续 ${streak} 天`:'今天还没开卷'} · 本周 ${week>30?fmtT(week):'0 分钟'} · 近二十周 ${sum>30?fmtT(sum):'0 分钟'}</p><div class="heat" role="img" aria-label="近二十周每日阅读时长">${cells}</div><div class="hleg">少 <i></i><i style="background:var(--hl1)"></i><i style="background:var(--hl2)"></i><i style="background:var(--hl3)"></i><i style="background:var(--accent)"></i> 多</div></div>${goalHtml}\n <div class=\"px\"><h3>温故</h3><p class="sub">${v.length?'按遗忘曲线安排温习':'读书时选中生词，点“生词”收入'}</p><div class="due"><span class="num">${due}</span><span class="stat">张待温习 · 生词本共 ${v.length} 张</span></div><button class="btn ghost" id="bReview"${due?'':' disabled'}>开始温习</button> <button class="btn ghost" id="bVoc">生词本</button></div>`}
 
 /* 生词与日历的同步：各一份私有文档 */
-function pushSide(id,delay=1500){if(!SY.col)return;clearTimeout(SY.timers[id]);SY.timers[id]=setTimeout(()=>{if(!SY.col||!SY.ready)return;const r=SY.remote.get(id)||{};let body;
+function pushSide(id,delay=1500){synDirty(delay);if(!SY.col)return;clearTimeout(SY.timers[id]);SY.timers[id]=setTimeout(()=>{if(!SY.col||!SY.ready)return;const r=SY.remote.get(id)||{};let body;
  if(id==='_vocab'){VOC=mergeById(VOC,Array.isArray(r.cards)?r.cards:[]);try{localStorage.setItem('shijuan.vocab',JSON.stringify(VOC))}catch(e){}body={cards:VOC.slice(-2000)};if(JSON.stringify(r.cards||[])===JSON.stringify(body.cards))return}
  else if(id==='_want'){WANT=mergeById(WANT,Array.isArray(r.items)?r.items:[]);try{localStorage.setItem('shijuan.want',JSON.stringify(WANT))}catch(e){}body={items:WANT.slice(-600)};if(JSON.stringify(r.items||[])===JSON.stringify(body.items))return}
  else if(id==='_cats'){if((r.t||0)>catsT)return;body={list:CATS.slice(0,40),t:catsT};if(r.t===catsT&&JSON.stringify(r.list||[])===JSON.stringify(body.list))return}
@@ -2860,6 +2879,7 @@ const cloudOff=()=>{try{return localStorage.getItem('shijuan.nocloud')==='1'}cat
 function toB64(u8){let out='';for(let i=0;i<u8.length;i+=0x8000)out+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(out)}
 function fromB64(t){const bin=atob(t);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
 function cloudLine(){const el=$('#cloudNote');if(!el)return;
+ if(SYN){el.textContent=davOn()?(DV.err?'网盘没同步成：'+DV.err:'进度、笔记经你自己的网盘与别的设备同步'+(DV.at?'，上次 '+new Date(DV.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}):''))+'。':'书、进度与笔记只存在这台设备里。想和别的设备接上，用上面的「互传与同步」。';return}
  el.innerHTML=ASSETS&&SY.col?(cloudOff()?'云端书架已关闭：书只存在这台设备里，进度与书签照常同步。 <button class="ic" id="bCloud" style="text-decoration:underline">开启</button>'
   :`云端书架已开启：收进来的书会存进你 Claude 账号下这个页面的私有空间，另一台设备点按即可取回${upN?`（正在上传 ${upN} 本…）`:''}。 <button class="ic" id="bCloud" style="text-decoration:underline">关闭</button>`)
   :'书、进度与笔记只存在这台设备里，不联网，也不经过任何账号。换设备时，用上面的「备份全部」与「从备份恢复」搬运（可以把备份存进 iCloud 云盘）。'}
@@ -2950,7 +2970,7 @@ function renderGj(all){const gj=GJ();document.documentElement.dataset.home=gj?'g
  /* 记录 */
  if(!GJM)GJM=new Date(today.getFullYear(),today.getMonth(),1);
  const byKey=new Map(all.map(m=>[m.key||m.id,m]));
- const books=k=>Object.entries(DAYBK[k]||{}).sort((a,b)=>b[1]-a[1]).map(([b])=>byKey.get(b)?.title).filter(Boolean);
+ const books=k=>Object.entries(dbkOf(k)).sort((a,b)=>b[1]-a[1]).map(([b])=>byKey.get(b)?.title).filter(Boolean);
  const row=(k,dt)=>{const s=tot[k]||0,bs=books(k),wd='日一二三四五六'[dt.getDay()];
   return `<div class="gjd${k===tk?' t':''}${s?'':' e'}"><span class="dt">${dt.getMonth()+1}/${String(dt.getDate()).padStart(2,'0')}<small>周${wd}</small></span><span class="bn">${s?(bs.length?esc(bs[0])+(bs.length>1?`<small> · ${esc(bs.slice(1,3).join(' · '))}</small>`:''):'<small>—</small>'):'没有读'}</span><span class="mn">${s?`${Math.max(1,Math.round(s/60))}<small> 分</small>`:''}</span></div>`};
  let wk=0;for(let i=0;i<7;i++){const d=new Date(today);d.setDate(today.getDate()-i);wk+=tot[dkey(d)]||0}
@@ -3004,7 +3024,7 @@ function openSMenu(btn,html){const m=$('#smenu');if(!m.hidden&&m.dataset.for===b
  const r=btn.getBoundingClientRect(),w=Math.min(320,innerWidth-24);m.style.width=w+'px';m.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';m.style.top=(r.bottom+8)+'px'}
 addEventListener('scroll',()=>{const m=$('#smenu');if(m&&!m.hidden)m.hidden=true},{passive:true});
 document.addEventListener('pointerdown',e=>{const m=$('#smenu');if(m&&!m.hidden&&!m.contains(e.target)&&!e.target.closest('[data-catmenu],#bShelfMenu'))m.hidden=true});
-function askText(msg,val='',secret=false,max=12){return new Promise(res=>{const inp=$('#dlgIn');inp.hidden=false;inp.value=val;inp.type=secret?'password':'text';inp.maxLength=secret?Math.max(32,max):max;$('#dlgMsg').textContent=msg;$('#dlg').classList.add('on');$('#scrim').classList.remove('see');$('#scrim').classList.add('on');setTimeout(()=>inp.focus(),60);
+function askText(msg,val='',secret=false,max=12){dlgDrop();return new Promise(res=>{const inp=$('#dlgIn');inp.hidden=false;inp.value=val;inp.type=secret?'password':'text';inp.maxLength=secret?Math.max(32,max):max;$('#dlgMsg').textContent=msg;$('#dlg').classList.add('on');$('#scrim').classList.remove('see');$('#scrim').classList.add('on');setTimeout(()=>inp.focus(),60);
  const done=v=>{$('#dlg').classList.remove('on');$('#scrim').classList.toggle('on',!!document.querySelector('.panel.on'));$('#scrim').classList.toggle('see',$('#sheet').classList.contains('on'));inp.hidden=true;$('#dlgYes').onclick=$('#dlgNo').onclick=inp.onkeydown=null;res(v)};
  $('#dlgYes').onclick=()=>done(inp.value);$('#dlgNo').onclick=()=>done(null);inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();done(inp.value)}}})}
 async function retag(fn){const now=Date.now();for(const m of await allMeta()){const t=fn(m.tags||[]);if(JSON.stringify(t)!==JSON.stringify(m.tags||[])){m.tags=t;m.tagsT=now;await putMeta(m);queuePush(m,800)}}}
@@ -3746,7 +3766,7 @@ function renderNovel(enter){const el=$('#novel');if(!el)return;if(!LG){lgLoad().
  if(enter&&can&&mine.length&&!NV.ck&&mine.some(m=>Date.now()-(m.lg.ck||0)>6*3600000))nvCheck(true);
  for(const it of NV.items)if(!it.got){const h=mine.find(m=>sNorm(m.title)===sNorm(it.title)&&(!it.author||!m.author||sNorm(m.author)===sNorm(it.author)));if(h)it.got=h.id}
  const res=NV.items.map((it,i)=>`<div class="nvr"><div class="book"><b>${esc(it.title)}</b><small>${esc([it.author,it.info].filter(Boolean).join(' · '))}</small></div><button class="btn ghost" data-nvg="${i}" data-k="${itKey(it)}"${it.dl?' disabled':''}>${esc(itLabel(it))}</button></div>`).join('');
- const row=m=>{const ch=Math.min((m.pos?.ch||0)+1,m.nch||1),nw=m.lg.newN||0;return`<div class="nvr"><button class="book" data-open="${esc(m.id)}" aria-label="打开《${esc(m.title)}》"><b>${esc(m.title)}</b><small>${esc(m.author||'佚名')} · ${m.last?`读到第 ${ch} 章 / 共 ${m.nch} 章`:`未读 · 共 ${m.nch} 章`}${m.lg.fail?.length?` · ${m.lg.fail.length} 章没取到`:''}</small></button>${nw>0?`<span class="nw">新 ${nw} 章</span>`:''}${can?`<button class="ic" data-nvup="${esc(m.id)}">更新</button>`:''}<button class="ic" data-menu="${esc(m.id)}" aria-label="管理《${esc(m.title)}》">⋯</button></div>`};
+ const row=m=>{const ch=Math.min((m.pos?.ch||0)+1,m.nch||1),nw=m.lg.newN||0;return`<div class="nvr"><button class="book" data-open="${esc(m.id)}" aria-label="打开《${esc(m.title)}》"><b>${esc(m.title)}</b><small>${esc(m.author||'佚名')} · ${m.last?`读到第 ${ch} 章 / 共 ${m.nch} 章`:`未读 · 共 ${m.nch} 章`}${m.lg.fail?.length?` · ${+m.lg.fail.length||0} 章没取到`:''}</small></button>${nw>0?`<span class="nw">新 ${nw} 章</span>`:''}${can?`<button class="ic" data-nvup="${esc(m.id)}">更新</button>`:''}<button class="ic" data-menu="${esc(m.id)}" aria-label="管理《${esc(m.title)}》">⋯</button></div>`};
  el.innerHTML=`<div class="nvtop"><h2 class="nvh">小说</h2><button class="ic" data-nvsrc>书源 ${src} 个 ›</button></div>`+
   (!can?`<p class="hint2">网页版连不上小说网站。在<button class="ic" data-nvsrc style="text-decoration:underline;min-height:0;padding:0">书源</button>里设好转发服务就能用，或在<b>青灯 App</b> 里用。已经收下的小说在这里照常读。</p>`
    :!src?`<p class="hint2">还没有能用的书源。把「阅读」App 的书源文件导入进来，就能在这里搜小说。</p><button class="btn ghost" data-nvsrc>导入书源</button>`
@@ -3783,7 +3803,7 @@ async function lgUpdate(m){const all=await lgLoad(),x=all.find(y=>y.u===m.lg?.u)
   const merged=chs.map((c,i)=>{const w=want.indexOf(i);if(w>=0)return{t:c.t,u:c.u,html:got[w]||null};return{t:old2[i].t,u:c.u,html:old2[i].html,raw:true}});
   const html=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(m.title)}</title></head><body>`+merged.map((c,i)=>`<h2 id="lg-${i}" data-u="${esc(c.u||'')}">${c.raw?c.t:esc(c.t)}</h2>`+(c.html||`<p>${LGFAIL}</p>`)).join('')+'</body></html>';
   await putBook(m.id,new Blob([html],{type:'text/html'}));const newN=chs.length-(m.lg.n||0);m.lg={...m.lg,newN:0,ck:Date.now(),n:chs.length,fail:merged.map((c,i)=>c.html?-1:i).filter(i=>i>=0),t:Date.now()};m.nch=chs.length;if(m.pos)delete m.pos.p;await putMeta(m);
-  busy(false);const fixed=want.length-Math.max(0,newN)-m.lg.fail.length;toast(`${newN>0?`新增 ${newN} 章`:'没有新章节'}${fixed>0?`，补上 ${fixed} 章`:''}${m.lg.fail.length?`，还有 ${m.lg.fail.length} 章没取到`:''}`);renderShelf()}
+  busy(false);const fixed=want.length-Math.max(0,newN)-m.lg.fail.length;toast(`${newN>0?`新增 ${newN} 章`:'没有新章节'}${fixed>0?`，补上 ${fixed} 章`:''}${m.lg.fail.length?`，还有 ${+m.lg.fail.length||0} 章没取到`:''}`);renderShelf()}
  catch(e){busy(false);toast('更新没成功：'+(e.message||e))}}
 
 /* 书源的导入与导出（JSON；密码不随导出） */
@@ -3884,7 +3904,7 @@ async function bkTip(ms){if(ms)BKMS=ms.map(m=>({type:m.type,added:m.added,last:m
 $('#bkTip').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='go'){doBackup(false);return}
  try{localStorage.setItem('shijuan.bkSnooze',Date.now()+3*86400000)}catch(e2){}$('#bkTip').hidden=true});
 function bkLine(){const el=$('#bkLine');if(!el)return;const t=lastBk();
- el.innerHTML=`数据握在自己手里：<button class="ic" id="bBackup" style="text-decoration:underline">备份全部</button> · <button class="ic" id="bRestore" style="text-decoration:underline">从备份恢复</button> · <button class="ic" id="bDup" style="text-decoration:underline">查重</button>${STANDALONE?` · <button class="ic" id="bCk" style="text-decoration:underline">${SAMP?.mine?'已连 Claude（断开）':'连接 Claude'}</button>`:''}${t?` · 上次备份 ${esc(new Date(t).toLocaleDateString('zh-CN'))}`:' · 还没备份过'}${DESK?.fs?'（桌面应用每周自动备份到「拾卷书库/备份」）':''}`}
+ el.innerHTML=`数据握在自己手里：${SYN?'<button class="ic" id="bLink2" style="text-decoration:underline">互传与同步</button> · ':''}<button class="ic" id="bBackup" style="text-decoration:underline">备份全部</button> · <button class="ic" id="bRestore" style="text-decoration:underline">从备份恢复</button> · <button class="ic" id="bDup" style="text-decoration:underline">查重</button>${STANDALONE?` · <button class="ic" id="bCk" style="text-decoration:underline">${SAMP?.mine?'已连 Claude（断开）':'连接 Claude'}</button>`:''}${t?` · 上次备份 ${esc(new Date(t).toLocaleDateString('zh-CN'))}`:' · 还没备份过'}${DESK?.fs?'（桌面应用每周自动备份到「拾卷书库/备份」）':''}`}
 /* 备份与恢复都不把整个书库读进内存：打包时把各本书的 Blob 直接拼成 zip（只存不压），
    恢复时只读 zip 的目录，再按需切出每本书。手机上书多也不会把内存撑爆 */
 const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -3967,12 +3987,12 @@ async function restoreSet(o){const bk=setFull(cleanSet(o)),now=setFull(cleanSet(
 async function restoreBackup(z){let man;try{man=JSON.parse(await z.file('shijuan.json').async('string'))}catch(e){toast('备份文件读不出来');return}
  if(man.app!=='shijuan'||!Array.isArray(man.books)){toast('这不是青灯的备份');return}
  if(!await ask(`恢复这份备份？共 ${man.books.length} 本书，备份于 ${new Date(man.at).toLocaleString('zh-CN')}。已有的书会合并：进度取较新的，书签和划线合在一起，不删任何东西。`))return;
- const cur=await allMeta();let nb=0,nm=0,fixedN=0;const lost=[];
+ let RS=null;const cur=await allMeta();let nb=0,nm=0,fixedN=0;const lost=[];
  /* 生词、日记、分类这些小东西先恢复，不受某一本书出错的影响 */
  try{
  if(Array.isArray(man.vocab)){VOC=mergeById(VOC,man.vocab);saveVoc()}
- if(man.days&&typeof man.days==='object'){for(const [k,v] of Object.entries(man.days))DAYS[k]=Math.max(DAYS[k]||0,+v||0);try{localStorage.setItem('shijuan.days',JSON.stringify(DAYS))}catch(e){}pushSide('_stats')}
- if(man.daybk&&typeof man.daybk==='object'){for(const [d,o] of Object.entries(man.daybk)){if(!/^\d{4}-\d\d-\d\d$/.test(d)||!o||typeof o!=='object')continue;const t=DAYBK[d]=DAYBK[d]||{};for(const [b,n] of Object.entries(o))t[b]=Math.max(t[b]||0,+n||0)}try{localStorage.setItem('shijuan.daybk',JSON.stringify(DAYBK))}catch(e){}}
+ const known=SYN&&PEERS.has(man.dev),RT_=SYN&&!known&&/^[\w-]{1,24}$/.test(man.dev||'')&&man.dev!==DEV?{days:{},daybk:{},secs:{}}:null;RS=RT_;if(!known&&man.days&&typeof man.days==='object'){if(RT_)for(const [k,v] of Object.entries(man.days))if(+v>(DAYS[k]||0))RT_.days[k]=+v-(DAYS[k]||0);for(const [k,v] of Object.entries(man.days))DAYS[k]=Math.max(DAYS[k]||0,+v||0);try{localStorage.setItem('shijuan.days',JSON.stringify(DAYS))}catch(e){}pushSide('_stats')}
+ if(!known&&man.daybk&&typeof man.daybk==='object'){if(RT_)for(const [d,o] of Object.entries(man.daybk))for(const [b,n] of Object.entries(o||{}))if(+n>(DAYBK[d]?.[b]||0))(RT_.daybk[d]=RT_.daybk[d]||{})[b]=+n-(DAYBK[d]?.[b]||0);for(const [d,o] of Object.entries(man.daybk)){if(!/^\d{4}-\d\d-\d\d$/.test(d)||!o||typeof o!=='object')continue;const t=DAYBK[d]=DAYBK[d]||{};for(const [b,n] of Object.entries(o))t[b]=Math.max(t[b]||0,+n||0)}try{localStorage.setItem('shijuan.daybk',JSON.stringify(DAYBK))}catch(e){}}
  if(Array.isArray(man.cats)){for(const c of man.cats)if(!CATS.includes(c))CATS.push(c);saveCats()}
  if(Array.isArray(man.want)){WANT=mergeById(WANT,man.want.filter(x=>x&&x.id));saveWant()}
  if(Array.isArray(man.opds)){for(const x of man.opds){const url=String(x?.url||'');if(/^https?:\/\//.test(url)&&!SRC.opds.some(o=>o.url===url))SRC.opds.push({name:String(x.name||'书源').slice(0,24),url,user:String(x.user||''),pass:'',on:x.on!==false})}saveSrc()}
@@ -3980,19 +4000,264 @@ async function restoreBackup(z){let man;try{man=JSON.parse(await z.file('shijuan
  }catch(e){reportErr(e)}
  for(let i=0;i<man.books.length;i++){try{busy(true,`正在恢复 · ${i+1} / ${man.books.length}`);const {file,coverFile,coverType,...meta}=man.books[i];if(!meta||!meta.id)continue;
   const ex=cur.find(m=>m.id===meta.id)||cur.find(m=>m.key&&m.key===meta.key);
-  if(ex){const rr={nch:meta.nch,pos:meta.pos,posT:meta.posT,chTitle:meta.chTitle,bms:meta.bms,hls:meta.hls,tags:meta.tags,tagsT:meta.tagsT,asset:meta.asset,doneAt:meta.doneAt,doneT:meta.doneT,review:meta.review,secs:{x:ex.secsOther||0}};merge(ex,rr,false);if((meta.secs||0)>(ex.secs||0))ex.secs=meta.secs;if(meta.lg&&!ex.lg)ex.lg=meta.lg;
+  if(ex){const rr={nch:meta.nch,pos:meta.pos,posT:meta.posT,chTitle:meta.chTitle,bms:meta.bms,hls:meta.hls,tags:meta.tags,tagsT:meta.tagsT,asset:meta.asset,doneAt:meta.doneAt,doneT:meta.doneT,review:meta.review,secs:{x:ex.secsOther||0}};merge(ex,rr,false);if(!(SYN&&PEERS.has(man.dev))&&(meta.secs||0)>(ex.secs||0)){if(RS&&ex.key)RS.secs[ex.key]=meta.secs-(ex.secs||0);ex.secs=meta.secs}if(meta.lg&&!ex.lg)ex.lg=meta.lg;
    /* 架上这本的文件坏了或不见了，用备份里的补上 */
    if(file&&z.file(file)){const cf=fileBlob(await getFile(ex.id).catch(()=>null));if(!cf||!await canRead(cf)){await putBook(ex.id,await z.file(file).async('blob'));fixedN++}}
    if(M&&M.id===ex.id){merge(M,rr,false);if(B)await normLay(M,B).catch(()=>{})}await putMeta(ex);queuePush(ex,1500);nm++;continue}
   if(file){const f=z.file(file);if(!f)throw new Error('备份里缺这个文件');await putBook(meta.id,await f.async('blob'))}else if(meta.type!=='sample')continue;
   if(coverFile&&z.file(coverFile))meta.cover=await shrinkCover({buf:await z.file(coverFile).async('arraybuffer'),type:coverType||''}).catch(()=>null);
-  await putMeta(meta);queuePush(meta,1500);nb++}
+  if(SYN&&PEERS.has(man.dev))meta.secs=0;else if(RS&&meta.key&&meta.secs)RS.secs[meta.key]=meta.secs;await putMeta(meta);undel(meta.key);queuePush(meta,1500);nb++}
   catch(e){reportErr(e);const full=/Quota/i.test((e?.name||'')+(e?.message||''));lost.push([man.books[i]?.title||'未知的书',full?'手机存储空间不够':'备份里的这本读不出来：'+String(e?.message||e).slice(0,60)]);if(full){for(const b of man.books.slice(i+1))lost.push([b?.title||'未知的书','空间不够，没轮到']);break}}}
+ if(RS){const a=jget('restored',{});const r0=a[man.dev]=a[man.dev]||{days:{},daybk:{},secs:{}},ad=(t,f)=>{for(const[k,n]of Object.entries(f))t[k]=(t[k]||0)+n};ad(r0.days,RS.days);ad(r0.secs,RS.secs);for(const[d,b]of Object.entries(RS.daybk))ad(r0.daybk[d]=r0.daybk[d]||{},b);jset('restored',a)}
  /* 架上的书都在这份备份里，就算备份过了，免得刚恢复完又催 */
  try{const has=new Set(man.books.flatMap(b=>b.file?[b.id,b.key]:[]).filter(Boolean)),now=(await allMeta()).filter(m=>m.type!=='sample');
   if(+man.at>lastBk()&&+man.at<=Date.now()&&now.length&&now.every(m=>has.has(m.id)||has.has(m.key))){localStorage.setItem('shijuan.lastBackup',+man.at);localStorage.setItem('shijuan.lastBackupN',now.length);bkLine()}}catch(e){}
  busy(false);let st=false;if(man.settings)try{st=await restoreSet(man.settings)}catch(e){reportErr(e)}
  toast(`已恢复：新增 ${nb} 本，合并 ${nm} 本${fixedN?`，修好 ${fixedN} 本读不出的书`:''}${st?'，阅读设置也已换回':''}${lost.length?`；${lost.length} 本没恢复，腾出空间后再恢复一次即可`:''}`);renderShelf();uploadAll();if(lost.length)showImpErr(lost)}
+/* ---------- 互传与同步：同一 Wi-Fi 直传，或借网盘（WebDAV）中转 ----------
+   每台设备只写自己那份记录（进度、划线、生词、读书时长、移出过的书），别的设备读来合并，谁也不会盖掉谁。
+   书的文件按本传，传过的不再传。网盘与开服务要靠 App；网页版可以连到 App 上互传。 */
+const XN={info:null};const NX=m=>LGNAT().postMessage(m);
+const PEERS=new Map(),jget=(k,d)=>{try{return JSON.parse(localStorage.getItem('shijuan.'+k))??d}catch(e){return d}},jset=(k,v)=>{try{if(v==null)localStorage.removeItem('shijuan.'+k);else localStorage.setItem('shijuan.'+k,JSON.stringify(v))}catch(e){lsFail()}};
+const devName=()=>jget('devName','')||XN.info?.name||('网页版'+(/Mac/.test(navigator.platform)&&!IOSDEV?'（Mac）':/Win/.test(navigator.platform)?'（Windows）':IOSDEV?'（iPhone）':/Android/.test(navigator.userAgent)?'（手机）':''));
+const isoSize=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':n>=1048576?Math.round(n/1048576)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const SZ=new Map();async function fileSize(id){if(SZ.has(id))return SZ.get(id);const f=await getFile(id).catch(()=>null),n=f?(f.size||f.blob?.size||f.buf?.byteLength||0):0;if(n)SZ.set(id,n);return n}
+async function recOf(m){const{cover,pw,asset,secsOther,noCloud,convHint,rawTold,qual,...r}=m;r.cov=cover?.buf?1:0;r.size=await fileSize(m.id);r.secs=Math.round(m.secs||0);return r}
+async function myState(){const books={};for(const m0 of await allMeta()){if(!m0.key||m0.type==='sample')continue;const m=M&&M.id===m0.id?M:m0;books[m.key]=await recOf(m)}
+ return{app:'qingdeng',v:1,dev:DEV,name:devName(),at:Date.now(),books,vocab:VOC,days:DAYS,daybk:DAYBK,cats:CATS,catsT,want:WANT,dels:DELS,up:jget('up',{})}}
+/* 别处来的记录先过一遍：只认得的样子才收 */
+function cleanState(o){if(!o||o.app!=='qingdeng'||typeof o.dev!=='string'||!/^[\w-]{1,24}$/.test(o.dev)||o.dev===DEV||!o.books||typeof o.books!=='object')return null;
+ const num=v=>Number.isFinite(+v)?+v:0,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},flat=o=>{const q={};for(const[k,v]of Object.entries(o))if(v===null||['string','number','boolean'].includes(typeof v))q[k]=v;return q},arr=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').map(flat):[],ids=v=>(Array.isArray(v)?v:[]).filter(x=>x&&/^[\w.:-]{1,80}$/.test(x.id||'')),nums=(o,ks)=>{for(const k of ks)if(k in o)o[k]=num(o[k]);return o};
+ const s={app:o.app,v:1,dev:o.dev,name:String(o.name||'另一台设备').slice(0,30),at:num(o.at),books:{},vocab:ids(o.vocab).map(c=>{const q=nums(flat(c),['t','due','ivl','ease','reps']);if(c.f&&typeof c.f==='object'){q.f=flat(c.f);for(const k in q.f)q.f[k]=num(q.f[k])}return q}),want:ids(o.want).map(w=>nums(flat(w),['t'])),cats:Array.isArray(o.cats)?o.cats.map(x=>String(x).slice(0,12)).slice(0,40):[],catsT:num(o.catsT),days:{},daybk:{},dels:{},up:{}};
+ for(const r of Object.values(o.books)){if(!r||typeof r!=='object'||typeof r.key!=='string'||!r.key||r.key.length>160||r.key.startsWith('_')||!EXT[r.type])continue;
+  const x={key:r.key,type:r.type,cov:r.cov?1:0};for(const k of ['raw','ocrLeft'])if(typeof r[k]==='number'||typeof r[k]==='boolean')x[k]=r[k];for(const k of ['textVer','from'])if(/^[\w-]{1,80}$/.test(r[k]||''))x[k]=r[k];
+  if(r.lg&&typeof r.lg==='object'){const g=r.lg;x.lg={u:String(g.u||'').slice(0,500),bookUrl:String(g.bookUrl||'').slice(0,2000),n:num(g.n),newN:num(g.newN),t:num(g.t),ck:num(g.ck),fail:Array.isArray(g.fail)?g.fail.map(num).slice(0,5000):[]}}
+  x.id=/^[\w-]{1,80}$/.test(r.id||'')?r.id:'b'+hash(r.key);x.title=String(r.title||'无题').slice(0,300);x.author=String(r.author||'').slice(0,200);x.chTitle=String(r.chTitle||'').slice(0,200);x.review=String(r.review||'').slice(0,300);
+  for(const k of ['posT','secs','nch','added','last','tagsT','doneAt','doneT','size'])x[k]=num(r[k]);x.pos=posCopy(obj(r.pos));x.bms=arr(r.bms).map(b=>nums(b,['ch','frac','t','o']));x.hls=arr(ids(r.hls)).map(h=>({...nums(h,['ch','off','len','c','t']),text:String(h.text||''),note:String(h.note||'')}));x.tags=Array.isArray(r.tags)?r.tags.map(t=>String(t).slice(0,12)).slice(0,10):[];s.books[r.key]=x}
+ for(const[d,n]of Object.entries(obj(o.days)))if(/^\d{4}-\d\d-\d\d$/.test(d))s.days[d]=num(n);
+ for(const[d,b]of Object.entries(obj(o.daybk)))if(/^\d{4}-\d\d-\d\d$/.test(d)){s.daybk[d]={};for(const[k,n]of Object.entries(obj(b)))s.daybk[d][k]=num(n)}
+ for(const[k,d]of Object.entries(obj(o.dels)))if(d&&num(d.t))s.dels[k]={t:num(d.t),n:String(d.n||'').slice(0,300)};
+ for(const[k,u]of Object.entries(obj(o.up)))if(u&&typeof u.f==='string'&&!/[\/\\]/.test(u.f))s.up[k]={f:u.f,n:num(u.n),w:String(u.w||'').slice(0,24)};
+ return s}
+/* 从那台的备份里并进来过的时长：它自己连上来以后，从这台的账上扣掉，免得算两遍 */
+async function unRestore(dev){const R_=jget('restored',{}),r=R_[dev];if(!r)return;delete R_[dev];const cut=(o,d)=>{for(const[k,n]of Object.entries(d||{}))if(o[k]){o[k]-=n;if(o[k]<=0)delete o[k]}};cut(DAYS,r.days);for(const[d,b]of Object.entries(r.daybk||{}))if(DAYBK[d])cut(DAYBK[d],b);jset('days',DAYS);jset('daybk',DAYBK);
+ for(const m of await allMeta()){const n=r.secs?.[m.key];if(!n)continue;if(M&&M.id===m.id)M.secs=Math.max(0,(M.secs||0)-n);await metaTx(m.id,x=>{x.secs=Math.max(0,(x.secs||0)-n);return true})}jset('restored',R_)}
+async function savePeer(s){const c=PEERS.get(s.dev);if(c&&c.at>=s.at)return false;if(!c)await unRestore(s.dev);PEERS.set(s.dev,s);await trPut({id:'peer|'+s.dev,st:s}).catch(reportErr);return true}
+/* 把各台设备的记录合成一份「别处的情形」，书架与合并都看它 */
+function remoteBuild(){const mp=new Map(),days={};let vo=[],wa=[],ca=null;PDBK={};
+ for(const p of [...PEERS.values()].sort((a,b)=>a.at-b.at)){
+  for(const r of Object.values(p.books)){let o=mp.get(r.key);
+   if(!o){o={key:r.key,title:r.title,author:r.author,kind:r.type,nch:r.nch,pos:r.pos,posT:r.posT,chTitle:r.chTitle,bms:r.bms,hls:r.hls,tags:r.tags,tagsT:r.tagsT,doneAt:r.doneAt,doneT:r.doneT,review:r.review,added:r.added,secs:{},from:[]};mp.set(r.key,o)}
+   else{if(r.posT>(o.posT||0))o.nch=r.nch;merge(o,{...r,secs:{}},false);o.added=Math.max(o.added,r.added)}
+   o.secs[p.dev]=r.secs;o.from.push(p.name)}
+  for(const[d,n]of Object.entries(p.days))(days[d]=days[d]||{})[p.dev]=n;
+  for(const[d,b]of Object.entries(p.daybk)){const t=PDBK[d]=PDBK[d]||{};for(const[k,n]of Object.entries(b))t[k]=(t[k]||0)+n}
+  vo=mergeById(vo,p.vocab);wa=mergeById(wa,p.want);if(p.catsT>(ca?.t||0))ca={list:p.cats,t:p.catsT}}
+ if(davOn())for(const[k,o]of mp){const u=upOf(k);if(u)o.asset={id:'dav:'+u.f}}
+ mp.set('_stats',{days});mp.set('_vocab',{cards:vo});mp.set('_want',{items:wa});if(ca)mp.set('_cats',ca);SY.remote=mp}
+/* 谁传过这本：只认同一个网盘里的，手动核对时发现不在了的不算 */
+const upOf=k=>{const w=jget('davSid',''),miss=jget('davMiss',[]);let b=null;for(const u of [jget('up',{})[k],...[...PEERS.values()].map(p=>p.up[k])])if(u&&u.w===w&&!miss.includes(u.f)&&(!b||u.n>b.n))b=u;return b};
+const nmOf=m=>(m.tags||[]).includes('私密')&&!PRIV?'（私密）':`《${m.title}》`;
+/* 忘掉设备后，各书「别处读过的时长」重算一遍 */
+async function secsRedo(){for(const m of await allMeta()){const r=SY.remote.get(m.key),n=Object.entries(r?.secs||{}).reduce((a,[d,v])=>a+(d===DEV?0:+v||0),0);if((m.secsOther||0)!==n){if(M&&M.id===m.id)M.secsOther=n;await metaTx(m.id,x=>{x.secsOther=n;return true})}}}
+/* 在这台移出过、或说了不想看到的，别处还有也不再摆出来；别处后来又新收的除外 */
+const ghostOff=r=>Math.max(DELS[r.key]?.t||0,HIDE[r.key]||0)>=(r.added||1);
+async function takeBundle(b){let n=0;for(const x of [b?.me,...(Array.isArray(b?.peers)?b.peers:[])]){const s=cleanState(x);if(s&&await savePeer(s))n++}remoteBuild();await applyRemote();return n}
+const myBundle=async()=>({me:await myState(),peers:[...PEERS.values()]});
+/* 别的设备移出了书：先问，不跟着删 */
+let delBusy=false;async function delAsk(){if(delBusy||!SYN||R.classList.contains('on')||$('#dlg').classList.contains('on')||$('#busy').classList.contains('on')||LJ.run||document.visibilityState!=='visible')return;delBusy=true;
+ try{for(const p of PEERS.values()){const ms=(await allMeta()).filter(m=>{const d=m.key&&p.dels[m.key];return d&&!p.books[m.key]&&d.t>(m.added||0)&&d.t>(m.posT||0)&&d.t>(KEEPS[m.key]||0)});if(!ms.length)continue;
+  const pub=ms.filter(m=>!(m.tags||[]).includes('私密')),nm=pub.slice(0,3).map(m=>`《${m.title}》`).join('');
+  const yes=await ask(`「${p.name}」上移出了 ${ms.length} 本书${nm?'：'+nm+(ms.length>Math.min(3,pub.length)?'等':''):''}。这台也移出吗？点「罢了」就留着，不再问。`);
+  for(const m of ms){if(yes)await delBook(m.id);else KEEPS[m.key]=Date.now()}if(!yes)keepMap('keeps',KEEPS);else{toast(`已移出 ${ms.length} 本`);renderShelf();synDirty(0)}}}
+ catch(e){reportErr(e)}finally{delBusy=false}}
+/* 收下别处传来的一本：名字、分类、进度都照那边的，不用重新解析 */
+function recFull(key){let b=null;for(const p of PEERS.values()){const r=p.books[key];if(r&&(!b||(r.lg?.n||0)>(b.lg?.n||0)||(r.lg?.n||0)===(b.lg?.n||0)&&r.posT>b.posT))b=r}return b}
+async function recvBook(key,blob,cov,n){let r=recFull(key);if(r?.lg&&n>0)r={...r,nch:n,lg:{...r.lg,n,newN:0}};if(!r)throw new Error('没有这本书的记录');if(!blob||!blob.size)throw new Error('传来的是空文件');
+ const ms=await allMeta(),ex=ms.find(m=>m.key===key);if(ex){const cf=fileBlob(await getFile(ex.id).catch(()=>null));if(!cf||!await canRead(cf))await putBook(ex.id,blob);else if(ex.lg&&(r.lg?.n||0)>(ex.lg.n||0)){if(M&&M.id===ex.id)throw new Error('正在读这本，合上再取');await putBook(ex.id,blob);await metaTx(ex.id,x=>{x.lg={...x.lg,...r.lg};x.nch=r.nch;if(x.pos)delete x.pos.p;return true})}return ex}
+ const{cov:_c,size:_s,...m}=structuredClone(r);if(ms.some(x=>x.id===m.id))m.id='b'+hash(key+Date.now());m.added=Date.now();m.secs=0;m.cover=cov&&cov.size?await shrinkCover({buf:await cov.arrayBuffer(),type:cov.type||'image/jpeg'}).catch(()=>null):null;
+ const g=SY.remote.get(key);if(g)merge(m,g,false);await putBook(m.id,blob);await putMeta(m);undel(key);return m}
+const bookBlob=async key=>{const m=(await allMeta()).find(x=>x.key===key);const b=m&&fileBlob(await getFile(m.id));if(!b||!await canRead(b))throw new Error('这本书的文件读不出来');return b};
+const covBlob=async key=>{const m=(await allMeta()).find(x=>x.key===key);return m?.cover?.buf?new Blob([m.cover.buf],{type:m.cover.type||'image/jpeg'}):null};
+
+/* ---- 经 App 联网：大文件走磁盘，不整本塞进内存 ---- */
+async function xfTmp(blob){const t=await NX({cmd:'xfTmp'});try{const C=1536*1024;for(let i=0;i<blob.size;i+=C)await NX({cmd:'xfChunk',t,b64:u8b64(new Uint8Array(await blob.slice(i,i+C).arrayBuffer()))});return t}catch(e){NX({cmd:'xfDrop',t}).catch(()=>{});throw e}}
+let XK=0;async function xf({url,method='GET',headers={},body=null,file=false,timeout=30,cut=false}){let t='';if(body!=null)t=await xfTmp(body instanceof Blob?body:new Blob([body]));
+ const k='x'+(++XK),rq=NX({cmd:'xfReq',k,url,method,headers,t,file,timeout});let r;if(cut){let bad;const c=new Promise((_,x)=>{bad=x}),f=()=>{NX({cmd:'xfCancel',k}).catch(()=>{});bad(Object.assign(new Error('已停下'),{stop:1}))};IMP.cut=f;rq.catch(()=>{});try{r=await Promise.race([rq,c])}finally{if(IMP.cut===f)IMP.cut=null}}else r=await rq;if(!r)throw new Error('没有回应');
+ if(r.link){let b;try{const res=await fetch(r.link);if(!res.ok)throw new Error('没收全');b=await res.blob();if(b.size)await b.slice(0,1).arrayBuffer()}finally{NX({cmd:'xfDrop',link:r.link}).catch(()=>{})}return{status:r.status,headers:r.headers||{},blob:b}}
+ const bin=atob(r.b64||''),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return{status:r.status,headers:r.headers||{},blob:new Blob([u]),text:new TextDecoder().decode(u)}}
+
+/* ---- 网盘（WebDAV） ---- */
+const DV={run:null,err:'',msg:'',edit:false,at:jget('davAt',0),pull:0,full:''};
+const davCfg=()=>{const c=jget('dav',null);return c&&c.url?c:null};const davOn=()=>!!(SYN&&XN.info&&davCfg());
+const davBase=u=>{u=u.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;u=u.replace(/[?#].*$/,'').replace(/\/*$/,'/');return/\/qingdeng\/$/.test(u)?u:u+'qingdeng/'};
+const davErr=(s,what)=>{const e=new Error(s===401?'账号或密码不对。坚果云要填「应用密码」，不是登录密码':s===403?'网盘不许这样做（没有权限，或流量用完了）':s===404||s===409?'网盘里找不到这个位置，检查一下网址':s===413?'文件太大，网盘不收':s===507?'网盘空间满了':s===429||s===503?'网盘说太频繁了，过一会儿再试':s>=300&&s<400?'网址会跳到别处，请填最后的网址':`网盘返回 ${s}${what?'（'+what+'）':''}`);e.status=s;return e};
+async function dav(method,path,o={},cfg=davCfg()){if(!cfg)throw new Error('还没有连网盘');
+ const auth='Basic '+u8b64(new TextEncoder().encode(cfg.user+':'+cfg.pass));
+ return xf({url:davBase(cfg.url)+path.split('/').map(encodeURIComponent).join('/'),method,headers:{Authorization:auth,...(o.headers||{})},body:o.body??null,file:!!o.file,timeout:o.timeout||30,cut:!!o.cut})}
+async function davList(path,cfg){const r=await dav('PROPFIND',path,{headers:{Depth:'1','Content-Type':'application/xml; charset=utf-8'},body:'<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:getetag/><d:getlastmodified/><d:getcontentlength/></d:prop></d:propfind>'},cfg);
+ if(r.status===404||r.status===409)return null;if(r.status!==207)throw davErr(r.status,'列目录');
+ const d=new DOMParser().parseFromString(r.text,'application/xml'),m=new Map();if(d.querySelector('parsererror'))throw new Error('这个网址不像是 WebDAV');
+ for(const e of d.getElementsByTagNameNS('DAV:','response')){const g=n=>e.getElementsByTagNameNS('DAV:',n)[0]?.textContent||'';let h=g('href').replace(/\/+$/,'');h=h.slice(h.lastIndexOf('/')+1);try{h=decodeURIComponent(h)}catch(x){}m.set(h.normalize('NFC'),{sig:g('getetag')+'|'+g('getlastmodified')+'|'+g('getcontentlength'),size:+g('getcontentlength')||0})}return m}
+async function davInit(cfg){for(const p of ['','books','covers']){const r=await dav('MKCOL',p,{},cfg);if(![200,201,204,301,405].includes(r.status))throw davErr(r.status,'建文件夹')}}
+/* 每个网盘文件夹有个自己的编号，书传没传过按编号认，换了网盘不会记混 */
+async function davSid(ls){const have=[...ls.keys()].map(n=>n.match(/^id-([a-z0-9]{6,20})$/)?.[1]).filter(Boolean).sort();let w=have[0];if(!w){w=Math.random().toString(36).slice(2,12).padEnd(8,'0');const r=await dav('PUT','id-'+w,{body:'青灯同步用，别删'});if(r.status>=300)throw davErr(r.status,'写记录')}if(w!==jget('davSid','')){jset('davSid',w);jset('davMiss',null);jset('davSig',null)}}
+const upName=(m,key)=>((m.tags||[]).includes('私密')?'':safeName(m.title).slice(0,60)+'-')+key.replace(/[^\w-]/g,'_')+(m.lg?.n?'-'+m.lg.n:'')+'.'+EXT[m.type];
+const stHash=s=>hash(JSON.stringify({...s,at:0}));
+/* 只把自己这份写上去：读书途中、合上书、切走时用，一次请求 */
+let pushQ=Promise.resolve();function davPush(force){const p=pushQ.then(()=>davPush1(force));pushQ=p.catch(()=>{});return p}
+async function davPush1(force){if(!davOn())return;const s=await myState(),h=stHash(s);if(!force&&jget('davSig','')===h)return;
+ const r=await dav('PUT','state-'+DEV+'.json',{body:JSON.stringify(s),headers:{'Content-Type':'application/json'}});if(r.status>=300)throw davErr(r.status,'写记录');jset('davSig',h);DV.at=Date.now();jset('davAt',DV.at)}
+async function davDo(man){DV.pull=Date.now();let ls=await davList('');if(!ls){await davInit();ls=new Map();jset('davSig',null)}
+ await davSid(ls);
+ const seen=jget('davSeen',{});let got=0;
+ for(const[n,x]of ls){const d=n.match(/^state-([\w-]{1,24})\.json$/)?.[1];if(!d||d===DEV||seen[d]===x.sig&&PEERS.has(d))continue;
+  const r=await dav('GET','state-'+d+'.json',{file:true,timeout:90});if(r.status===404)continue;if(r.status>=300)throw davErr(r.status,'读记录');
+  let s=null;try{s=cleanState(JSON.parse(await r.blob.text()))}catch(e){}if(s&&s.dev===d){await savePeer(s);got++;seen[d]=x.sig}}
+ jset('davSeen',seen);remoteBuild();await applyRemote();
+ /* 手动同步时顺便对一遍：网盘里被删掉的书文件，重新传 */
+ if(man){const fl=await davList('books');if(!fl)await davInit();if(!fl||fl.size<700){const up=jget('up',{}),has=u=>!!fl&&fl.has(u.f.normalize('NFC')),miss=new Set();let c=false;for(const[k,u]of Object.entries(up))if(!has(u)){delete up[k];c=true}if(c)jset('up',up);
+  for(const p of PEERS.values())for(const u of Object.values(p.up))if(u.w===jget('davSid','')&&!has(u))miss.add(u.f);jset('davMiss',miss.size?[...miss]:null);remoteBuild()}}
+ await davPush(!ls.has('state-'+DEV+'.json'));DV.err='';renderLink('dav');DV.files=true;
+ if(davCfg()?.files!==false)await davFiles(man);if(!man||!got)setTimeout(delAsk,600);else setTimeout(delAsk,1500)}
+async function davFiles(man){const up=jget('up',{}),td=[];for(const m of await allMeta()){if(!m.key||m.type==='sample'||!EXT[m.type])continue;const u=upOf(m.key);if(!u||(m.lg?.n||0)>=u.n+(man?1:30)&&m.lg)td.push(m)}
+ if(!td.length){DV.full='';return}const inf=await NX({cmd:'xfInfo'}).catch(()=>null);
+ if(inf?.metered){let sz=0;for(const m of td)sz+=await fileSize(m.id);if(!man){DV.full=`还有 ${td.length} 本书等连上 Wi-Fi 再传`;return}if(!await ask(`现在用的是流量。还有 ${td.length} 本书（约 ${isoSize(sz)}）没传到网盘，现在传吗？点「罢了」等连上 Wi-Fi 再传。`))return}
+ let n=0,skip=0;DV.full='';for(const m of td){if(!davOn()||DV.stop)break;n++;DV.msg=`正在传${nmOf(m)} ${n} / ${td.length}`;renderLink('dav');
+  const b=fileBlob(await getFile(m.id).catch(()=>null));if(!b||!await canRead(b)){skip++;continue}if(b.size>500*1048576){skip++;DV.full='有超过 500 MB 的书没有传到网盘，可用 Wi-Fi 互传';continue}
+  const f=upName(m,m.key),r=await dav('PUT','books/'+f,{body:b,timeout:300});
+  if(r.status===413){skip++;DV.full='有的书太大，网盘不收，可用 Wi-Fi 互传';continue}
+  if(r.status>=300)throw Object.assign(davErr(r.status,'传书'),r.status===403||r.status===507?{message:'书没传完：网盘空间或本月上传流量可能用完了。进度和笔记照常同步'}:{});
+  const cv=await covBlob(m.key);if(cv)await dav('PUT','covers/'+m.key.replace(/[^\w-]/g,'_')+'.jpg',{body:cv}).catch(()=>{});
+  const old=up[m.key];up[m.key]={f,n:m.lg?.n||0,w:jget('davSid','')};jset('up',up);{const ms=jget('davMiss',null);if(ms)jset('davMiss',ms.filter(x=>x!==f))}if(old&&old.f!==f)dav('DELETE','books/'+old.f).catch(()=>{});
+  if(n%5===0)await davPush()}
+ DV.msg='';await davPush()}
+function davSync(man){if(!davOn())return Promise.resolve();if(DV.run)return man?DV.run.then(()=>davSync(true)):DV.run;DV.stop=false;DV.msg='正在同步…';renderLink('dav');
+ DV.run=davDo(man).catch(e=>{DV.err=netWhy(e);console.error(e)}).finally(()=>{DV.run=null;DV.files=false;DV.msg='';renderLink('dav');cloudLine()});return DV.run}
+const netWhy=e=>{const m=String(e?.message||e);return/offline|internet|resolve host|UnknownHost|ENETUNREACH|network connection was lost|No address/i.test(m)?'现在连不上网络':/timed? ?out|timeout/i.test(m)?'对方没有回应，超时了':/refused|ECONNREFUSED|could not connect|failed to connect/i.test(m)?'连不上，对方没有开着':/certificate|SSL|trust/i.test(m)?'网址的安全证书有问题':m.slice(0,120)};
+let synT=0;function synDirty(delay=2000){if(!davOn())return;clearTimeout(synT);synT=setTimeout(()=>{if(DV.run&&!DV.files){synDirty(8000);return}davPush().then(()=>{DV.err='';cloudLine()}).catch(e=>{DV.err=netWhy(e)})},delay?Math.max(delay,15000):1200)}
+async function davFetch(gh,open=true){if(open){busy(true,`从网盘取回《${gh.title}》…`);IMP.stop=false;$('#busyStop').hidden=false}
+ try{const u=upOf(gh.key),r=await dav('GET','books/'+gh.asset.id.slice(4),{file:true,timeout:90,cut:true});if(r.status===404)throw new Error('网盘里没有这本书的文件了。在原来那台设备上点「立即同步」，会重新传');if(r.status>=300)throw davErr(r.status,'取书');
+  const c=await dav('GET','covers/'+gh.key.replace(/[^\w-]/g,'_')+'.jpg',{file:true}).catch(()=>null);
+  const m=await recvBook(gh.key,r.blob,c&&c.status===200?c.blob.slice(0,c.blob.size,'image/jpeg'):null,u?.n);synDirty();if(!open)return m;busy(false);await renderShelf();openBook(m)}
+ catch(e){if(!open)throw e;busy(false);toast(e.stop?'已停下，没有取回':'取回失败：'+netWhy(e))}finally{if(open)$('#busyStop').hidden=true}}
+async function davAll(){const gs=ghosts.filter(g=>String(g.asset?.id||'').startsWith('dav:'));if(!gs.length)return;if(!await ask(`把网盘里另外 ${gs.length} 本书都下到这台设备？`))return;
+ let n=0;$('#busyStop').hidden=false;IMP.stop=false;try{for(const g of gs){if(IMP.stop)break;busy(true,`从网盘取书 · ${n+1} / ${gs.length}《${g.title}》`);await davFetch(g,false);n++}toast(`取回了 ${n} 本`)}catch(e){toast(e.stop?`已停下，取回了 ${n} 本`:`取回了 ${n} 本，后面的没取成：${netWhy(e)}`,'知道了',()=>{})}finally{$('#busyStop').hidden=true;busy(false);renderShelf();renderLink()}}
+
+/* ---- 同一 Wi-Fi：这台开门，等别的设备连过来 ---- */
+const LAN={on:false,code:'',ips:[],port:0,log:'',last:0,cov:new Map()},LPORT=8899;
+async function lanOpen(again){const code=again?LAN.code:String(crypto.getRandomValues(new Uint32Array(1))[0]%1000000).padStart(6,'0');
+ try{const r=await NX({cmd:'lanStart',code,port:LPORT,name:devName()});if(!r.ips?.length){await NX({cmd:'lanStop'});throw new Error('先连上 Wi-Fi，或打开这台手机的热点让对方连')}
+  Object.assign(LAN,{on:true,code,ips:r.ips,port:r.port,last:Date.now()});if(!again)LAN.log='等别的设备连过来…'}catch(e){LAN.on=false;LAN.log='';toast('没开成：'+netWhy(e))}renderLink('wifi')}
+async function lanShut(why){if(!LAN.on)return;LAN.on=false;LAN.log=why||'';LAN.cov.clear();await NX({cmd:'lanStop'}).catch(()=>{});renderLink('wifi')}
+setInterval(()=>{if(LAN.on&&Date.now()-LAN.last>900000)lanShut('十五分钟没动静，已自动关上')},30000);
+async function lanRoute(m){const q=new URLSearchParams(m.query||''),key=q.get('key')||'',J=o=>({status:200,type:'application/json; charset=utf-8',body:new Blob([JSON.stringify(o)])}),put=m.method==='PUT'||m.method==='POST';
+ const body=async()=>{const r=await fetch(m.link);if(!r.ok)throw new Error('没收全');return r.blob()};
+ if(m.path==='/')return{status:200,type:'text/html; charset=utf-8',body:new Blob([GUEST.replaceAll('@NAME@',esc(devName()))])};
+ if(m.path==='/api/state'){if(!put){LAN.log='有设备连上了';return J(await myBundle())}const b=JSON.parse(await(await body()).text());await takeBundle(b);LAN.log=`「${String(b?.me?.name||'另一台设备').slice(0,30)}」已连上，进度和笔记已合并`;synDirty();return J({ok:1})}
+ if(m.path==='/api/list')return J({name:devName(),books:(await allMeta()).filter(x=>x.key&&x.type!=='sample'&&!(x.tags||[]).includes('私密')).map(x=>({key:x.key,title:x.title,author:x.author||'',ext:EXT[x.type]}))});
+ if(m.path==='/api/book'){if(!put)return{status:200,type:'application/octet-stream',body:await bookBlob(key)};const c=LAN.cov.get(key);LAN.cov.delete(key);const x=await recvBook(key,await body(),c,+q.get('n')||0);LAN.log=`收到${nmOf(x)}`;renderShelf();return J({ok:1})}
+ if(m.path==='/api/cover'){if(!put){const c=await covBlob(key);return c?{status:200,type:c.type,body:c}:{status:404,body:null}}if(LAN.cov.size>20)LAN.cov.clear();const b=await body();LAN.cov.set(key,new Blob([await b.arrayBuffer()],{type:'image/jpeg'}));return J({ok:1})}
+ if(m.path==='/api/file'&&put){const nm=(q.get('name')||'书.txt').replace(/[\/\\]/g,'_').slice(0,200),st={ok:0,dup:0,fail:[]};const f=new File([await body()],nm);await importFiles([f],{silent:true,stat:st});LAN.log=st.ok?`收到《${nm.replace(/\.\w+$/,'')}》`:LAN.log;return J({ok:st.ok,dup:st.dup,why:st.fail[0]?.[1]||''})}
+ if(m.path==='/api/done'){LAN.log='传完了';renderShelf();synDirty();setTimeout(delAsk,900);return J({ok:1})}
+ return{status:404,body:null}}
+window.__sjLan=m=>{if(m.ev==='locked'){lanShut('连接码错了太多次，已关上。要用的话重新打开');return}LAN.last=Date.now();if(!LAN.on)return;
+ (async()=>{let o;try{o=await lanRoute(m)}catch(e){console.error(e);o={status:500,type:'text/plain; charset=utf-8',body:new Blob([String(e?.message||e).slice(0,200)])}}
+  try{const b=o.body||new Blob([]);await NX({cmd:'lanHead',rid:m.rid,status:o.status,type:o.type||'text/plain',len:b.size});const C=1536*1024;for(let i=0;i<b.size;i+=C){LAN.last=Date.now();await NX({cmd:'lanChunk',rid:m.rid,b64:u8b64(new Uint8Array(await b.slice(i,i+C).arrayBuffer()))})}}catch(e){console.warn('lan',e?.message||e)}
+  NX({cmd:'lanEnd',rid:m.rid}).catch(()=>{});renderLink('log')})()};
+/* 别的设备用浏览器打开这台的地址时看到的页面；从网页版青灯过来的，这一页只在中间递东西 */
+const GUEST=`<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>青灯互传</title><style>:root{color-scheme:light dark;--b:#f6f4ef;--i:#22211f;--m:#77716a;--l:#d9d3c7;--a:#a5352b}@media(prefers-color-scheme:dark){:root{--b:#171614;--i:#d9d3c7;--m:#938c81;--l:#3a3732;--a:#d8796d}}*{box-sizing:border-box}body{margin:0;background:var(--b);color:var(--i);font:16px/1.8 "Songti SC","Noto Serif SC",serif}main{max-width:620px;margin:0 auto;padding:36px 22px}h1{font-size:22px;letter-spacing:.2em;font-weight:600}p{color:var(--m)}input{font:inherit;padding:8px 10px;border:1px solid var(--l);background:transparent;color:inherit;border-radius:4px;width:9em;letter-spacing:.2em}button,label.b{font:inherit;display:inline-block;padding:8px 18px;border:1px solid var(--i);background:var(--i);color:var(--b);border-radius:4px;cursor:pointer}ul{list-style:none;padding:0}li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--l);padding:10px 0}li button{background:none;color:inherit;border-color:var(--l);padding:3px 12px;flex:none}small{color:var(--m);display:block}</style><main><h1>青灯互传</h1><div id="lk" hidden><p>正在和「@NAME@」传书。传完之前别关这个小窗，回到青灯那一页看进度。</p></div><div id="g"><p>连上了「@NAME@」。输入那台设备上显示的六位连接码。</p><form id="f"><input id="c" inputmode="numeric" maxlength="9" autocomplete="off" aria-label="连接码"> <button>连接</button></form><p id="s" role="status"></p><div id="o" hidden><p><label class="b">传书过去<input id="u" type="file" multiple hidden></label></p><ul id="l"></ul></div></div></main><script>
+(function(){var $=function(i){return document.getElementById(i)},code='',S=function(t){$('s').textContent=t};
+if(window.opener&&location.hash==='#link'){$('lk').hidden=false;$('g').hidden=true;var op=window.opener;
+addEventListener('message',function(e){if(e.source!==op||!e.data||e.data.qd!=='q')return;var d=e.data,to=/^https?:/.test(e.origin)?e.origin:'*';if(!/^\\/api\\//.test(d.path))return;
+fetch(d.path,{method:d.method,headers:{'X-QD-Code':String(d.code)},body:d.body||undefined}).then(function(r){return r.blob().then(function(b){op.postMessage({qd:'r',id:d.id,status:r.status,blob:b},to)})}).catch(function(x){op.postMessage({qd:'r',id:d.id,err:String(x&&x.message||x)},to)})});
+op.postMessage({qd:'ready'},'*');return}
+var api=function(p,o){o=o||{};o.headers={'X-QD-Code':code};return fetch(p,o).then(function(r){if(r.status===403)throw new Error('连接码不对');if(!r.ok)throw new Error('没成功（'+r.status+'）');return r})};
+var list=function(){return api('/api/list').then(function(r){return r.json()}).then(function(j){$('o').hidden=false;$('f').hidden=true;S('那台设备上有 '+j.books.length+' 本书');$('l').textContent='';j.books.forEach(function(b){var li=document.createElement('li'),d=document.createElement('div'),s=document.createElement('small'),k=document.createElement('button');d.textContent=b.title;s.textContent=b.author;d.append(s);k.textContent='存下来';
+k.onclick=function(){k.disabled=true;k.textContent='正在传…';api('/api/book?key='+encodeURIComponent(b.key)).then(function(r){return r.blob()}).then(function(x){var a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=b.title.replace(/[\\/\\\\:*?"<>|]/g,'_')+'.'+b.ext;a.click();k.textContent='存好了'}).catch(function(e){k.textContent='再试一次';S(e.message)}).then(function(){k.disabled=false})};li.append(d,k);$('l').append(li)})})};
+$('f').onsubmit=function(e){e.preventDefault();code=$('c').value.replace(/\\D/g,'');if(code.length!==6){S('连接码是六位数字');return}S('正在连接…');list().catch(function(x){S(x.message)})};
+$('u').onchange=function(){var fs=[].slice.call(this.files),i=0,ok=0,bad=[];this.value='';(function nx(){if(i>=fs.length){list().then(function(){S('传过去 '+ok+' 本'+(bad.length?'；没收下：'+bad.join('，'):''))});return}var f=fs[i++];S('正在传 '+i+' / '+fs.length+'：'+f.name);api('/api/file?name='+encodeURIComponent(f.name),{method:'PUT',body:f}).then(function(r){return r.json()}).then(function(j){if(j.ok||j.dup)ok++;else bad.push(f.name+(j.why?'（'+j.why+'）':''))}).catch(function(x){bad.push(f.name+'（'+x.message+'）')}).then(nx)})()}})()
+<\/script></html>`;
+
+/* ---- 同一 Wi-Fi：这台连过去 ---- */
+const LJ={tx:null,peer:null,want:[],give:[],wantX:[],giveX:[],run:false,msg:'',found:null,res:'',finding:false};
+const lanBad=s=>new Error(s===403?'连接码不对':s===507?'对方存储空间不够':s===500?'对方那边出错了':s===504?'对方没有回应，看看那边的青灯是不是还开在屏幕上':`对方返回 ${s}`);
+function txNative(base,code){const go=async(method,path,body,file)=>{const r=await xf({url:base+path,method,headers:{'X-QD-Code':code},body,file,timeout:body?300:file?90:40,cut:true});if(r.status===404)return null;if(r.status>=300)throw lanBad(r.status);return r.blob};
+ return{get:p=>go('GET',p,null,true),put:(p,b)=>go('PUT',p,b,false),post:(p,o)=>go('POST',p,JSON.stringify(o),false),close(){}}}
+function txPopup(base,code){const w=window.open(base+'/#link','qdlink','width=420,height=360');if(!w)return Promise.reject(new Error('浏览器拦住了小窗，请允许本站弹出窗口再试'));
+ const org=new URL(base).origin,wait=new Map();let seq=0,ok,bad;const on=e=>{if(e.source!==w||e.origin!==org||!e.data)return;const d=e.data;if(d.qd==='ready'){ok();return}if(d.qd!=='r')return;const p=wait.get(d.id);if(!p)return;wait.delete(d.id);if(d.err)p[1](new Error('连接断了'));else if(d.status===404)p[0](null);else if(d.status>=300)p[1](lanBad(d.status));else p[0](d.blob)};
+ addEventListener('message',on);const iv=setInterval(()=>{if(w.closed){clearInterval(iv);removeEventListener('message',on);const e=new Error('小窗被关掉了');bad?.(e);for(const p of wait.values())p[1](e);wait.clear()}},500);
+ const go=(method,path,body)=>new Promise((res0,rej0)=>{if(w.closed){rej0(new Error('小窗被关掉了'));return}const id=++seq,tm=setTimeout(()=>rej(new Error('对方没有回应，超时了')),/book|file/.test(path)?900000:60000),f=()=>{rej(Object.assign(new Error('已停下'),{stop:1}));try{w.close()}catch(e){}},fin=g=>v=>{clearTimeout(tm);wait.delete(id);if(IMP.cut===f)IMP.cut=null;g(v)},res=fin(res0),rej=fin(rej0);IMP.cut=f;wait.set(id,[res,rej]);w.postMessage({qd:'q',id,method,path,code,body},org)});
+ return new Promise((res,rej)=>{ok=res;bad=rej;IMP.cut=()=>rej(Object.assign(new Error('已停下'),{stop:1}));setTimeout(()=>rej(new Error('小窗里没打开那台设备的页面。看看地址对不对、是不是同一个 Wi-Fi')),20000)}).then(()=>({get:p=>go('GET',p),put:(p,b)=>go('PUT',p,b),post:(p,o)=>go('POST',p,new Blob([JSON.stringify(o)])),close(){try{w.close()}catch(e){}}}),e=>{try{w.close()}catch(x){}throw e})}
+const lanAddr=a=>{a=a.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'').replace(/：/g,':').replace(/[。，]/g,'.');if(!/^[\w.-]+(:\d+)?$/.test(a)||!a)return'';return'http://'+(a.includes(':')?a:a+':'+LPORT)};
+async function lanJoin(addr,code){const base=lanAddr(addr);if(!base){toast('先填那台设备上显示的地址');return}if(!/^\d{6}$/.test(code)){toast('连接码是六位数字');return}
+ const wp=XN.info?null:txPopup(base,code);/* 小窗要紧跟着点按打开 */LJ.res='';LJ.run=true;LJ.msg='正在连接…';renderLink('wifi');
+ try{const tx=wp?await wp:txNative(base,code);LJ.tx=tx;await lanMeet();jset('lanAddr',addr.trim())}catch(e){LJ.res=e.stop?'':'没连上：'+netWhy(e);lanBye()}finally{LJ.run=false;LJ.msg='';renderLink('wifi')}}
+async function lanMeet(){const b=JSON.parse(await(await LJ.tx.get('/api/state')).text()),p=cleanState(b.me);if(!p)throw new Error(b?.me?.dev===DEV?'这是这台设备自己':'对方的青灯版本太旧，先更新');
+ await takeBundle(b);await LJ.tx.post('/api/state',await myBundle());LJ.peer=p;const ms=(await allMeta()).filter(m=>m.key&&m.type!=='sample'),has=new Set(ms.map(m=>m.key));
+ const lgN=new Map(ms.map(m=>[m.key,m.lg?.n||0]));LJ.want=[];LJ.wantX=[];LJ.give=[];LJ.giveX=[];
+ for(const r of Object.values(p.books)){if(has.has(r.key)){if(r.lg&&r.lg.n>lgN.get(r.key)&&lgN.get(r.key))LJ.want.push(r)}else((DELS[r.key]?.t||0)>=(r.added||1)?LJ.wantX:LJ.want).push(r)}
+ for(const m of ms){const t=p.books[m.key],o={key:m.key,title:m.title,tags:m.tags,n:m.lg?.n||0,size:await fileSize(m.id)};if(t){if(m.lg&&t.lg?.n&&m.lg.n>t.lg.n)LJ.give.push(o)}else((p.dels[m.key]?.t||0)>=(m.added||1)?LJ.giveX:LJ.give).push(o)}}
+function lanBye(){try{LJ.tx?.close()}catch(e){}LJ.tx=LJ.peer=null;LJ.want=[];LJ.give=[];LJ.wantX=[];LJ.giveX=[]}
+async function lanRun(get,put,getX,putX){if(!LJ.tx||LJ.run)return;LJ.run=true;IMP.stop=false;const jobs=[...(get?LJ.want.map(r=>['g',r]):[]),...(getX?LJ.wantX.map(r=>['g',r]):[]),...(put?LJ.give.map(r=>['p',r]):[]),...(putX?LJ.giveX.map(r=>['p',r]):[])],bad=[];let n=0,wl=null,dead='';try{wl=await navigator.wakeLock?.request('screen')}catch(e){}
+ const ck='/api/cover?key=',bk='/api/book?key=',E=encodeURIComponent;
+ for(const[k,r]of jobs){if(IMP.stop)break;LJ.msg=`${k==='g'?'正在取':'正在传'}${nmOf(r)} ${n+bad.length+1} / ${jobs.length}`;renderLink('log');
+  try{if(k==='g'){const c=r.cov?await LJ.tx.get(ck+E(r.key)).catch(()=>null):null,b=await LJ.tx.get(bk+E(r.key));if(!b)throw new Error('对方没有这本了');await recvBook(r.key,b,c,r.lg?.n)}
+   else{const b=await bookBlob(r.key),c=await covBlob(r.key);if(c)await LJ.tx.put(ck+E(r.key),c);await LJ.tx.put(bk+E(r.key)+(r.n?'&n='+r.n:''),b)}n++}
+  catch(e){if(e.stop){IMP.stop=true;break}const w=netWhy(e);bad.push([nmOf(r),w]);if(/连不上|断了|关掉|超时|没有回应|Quota|空间/.test(w+e?.name)){dead=w;break}}}
+ try{if(dead)throw 0;await LJ.tx.post('/api/state',await myBundle());await takeBundle(JSON.parse(await(await LJ.tx.get('/api/state')).text()));await LJ.tx.post('/api/done',{})}catch(e){if(!dead&&!IMP.stop)dead=netWhy(e)}
+ try{wl?.release()}catch(e){}const nm=LJ.peer?.name||'';LJ.res=dead?`传了 ${n} 本，中途断了：${dead}。再连一次，会接着传剩下的`:`${IMP.stop?'已停下':'传完了'}：${jobs.length?`${n} 本书，`:''}和「${nm}」的进度、笔记、生词已合在一起${bad.length?`；${bad.length} 本没传成（${bad[0][0]}：${bad[0][1]}）`:''}`;
+ LJ.run=false;LJ.msg='';lanBye();renderShelf();renderLink('wifi');synDirty();setTimeout(delAsk,900)}
+
+/* ---- 面板 ---- */
+function openLink(){DV.edit=false;openPanel('#linkp');renderLink()}
+function renderLink(part){const P=$('#linkp');if(!P.classList.contains('on'))return;const nat=!!XN.info,W=$('#lkWifi'),D=$('#lkDav');
+ if(part==='log'){const l=$('#lkLog');if(l){l.textContent=LJ.run?LJ.msg:LAN.log;return}part='wifi'}
+ if(part!=='dav'){let h='<h4>同一 Wi-Fi 互传</h4>';
+  if(LJ.run)h+=`<p class="lkbig" id="lkLog" role="status">${esc(LJ.msg)}</p><button class="btn ghost" data-lk="stop">停下</button><p class="hint2">传完之前，两边的青灯都别切走。</p>`;
+  else if(LJ.peer){const s=a=>a.reduce((x,r)=>x+(r.size||0),0),any=LJ.want.length+LJ.give.length+LJ.wantX.length+LJ.giveX.length,it=(id,a,t,off)=>a.length?`<label class="lkck"><input type="checkbox" id="${id}"${off?'':' checked'}><span>${t} ${a.length} 本<small>${isoSize(s(a))} · ${esc(a.slice(0,3).map(nmOf).join('')+(a.length>3?'等':''))}</small></span></label>`:'';
+   h+=`<p class="lkbig">已连上「${esc(LJ.peer.name)}」</p><p class="hint2">进度、书签、划线和生词已经合在一起。</p>${it('lkG',LJ.want,'取来那边的')}${it('lkP',LJ.give,'传去这边的')}${it('lkGX',LJ.wantX,'取回这台移出过的',1)}${it('lkPX',LJ.giveX,'传去那边移出过的',1)}${any?'':'<p class="hint2">两边的书一样，不用再传。</p>'}<div class="lkb">${any?'<button class="btn" data-lk="run">开始传</button>':''}<button class="btn ghost" data-lk="bye">${any?'先不传书':'好'}</button></div>`}
+  else{h+=LJ.res?`<p class="lkres" role="status">${esc(LJ.res)}</p>`:'';
+   if(nat&&LAN.on)h+=`<p class="hint2">在另一台设备的青灯里打开「互传与同步」，找到这台，输入连接码：</p><p class="lkcode" aria-label="连接码">${LAN.code.slice(0,3)} ${LAN.code.slice(3)}</p><p class="lkad">${LAN.ips.map(i=>esc(i+(LAN.port===LPORT?'':':'+LAN.port))).join('　或　')}</p><p class="hint2">电脑上也可以直接用浏览器打开 http://${esc(LAN.ips[0])}:${LAN.port}</p><p class="lkres" id="lkLog" role="status">${esc(LAN.log)}</p><button class="btn ghost" data-lk="shut">关上</button>`;
+   else{h+=nat?`<p class="hint2">两台设备连同一个 Wi-Fi（或一台开热点给另一台），都打开青灯。一台点「等对方来连」，另一台点「找附近的青灯」。</p>${LAN.log?`<p class="hint2">${esc(LAN.log)}</p>`:''}<div class="lkb"><button class="btn" data-lk="open">等对方来连</button><button class="btn ghost" data-lk="find"${LJ.finding?' disabled':''}>${LJ.finding?'正在找…':'找附近的青灯'}</button></div>`
+     :'<p class="hint2">在手机的青灯 App 里打开「互传与同步」，点「等对方来连」，把那边显示的地址和连接码填在这里。会弹出一个小窗负责传，传完自动关上。</p>';
+    if(LJ.found)h+=LJ.found.length?LJ.found.map((f,i)=>`<div class="fr"><div><b>${esc(f.name)}</b><small>${esc(f.ip)}</small></div><button class="btn" data-lk="join" data-i="${i}">连接</button></div>`).join(''):'<p class="hint2">没找到。看看另一台是不是已经点了「等对方来连」、连的是同一个 Wi-Fi；也可以直接填地址。</p>';
+    if(!nat||LJ.found)h+=`<form id="lkF"><input class="fin" id="lkA" placeholder="地址，如 192.168.1.5" value="${esc(jget('lanAddr',''))}" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="地址"><input class="fin" id="lkC" placeholder="六位连接码" inputmode="numeric" maxlength="7" autocomplete="off" aria-label="连接码"><button class="btn">连接</button></form>`}}
+  W.innerHTML=h}
+ if(part!=='wifi'){const c=davCfg();let h='<h4>网盘自动同步</h4>';
+  if(!nat)h+='<p class="hint2">网页不能直接连网盘，这一项在手机的青灯 App 里用。网页版请用上面的 Wi-Fi 互传，或「备份全部」。</p>';
+  else if(!c||DV.edit){if(part==='dav'&&$('#lkD'))return;h+=`<p class="hint2">两台手机填同一个网盘账号，进度、划线、生词会自动跟着走，书也能在另一台取回。坚果云、家里的 NAS，凡是支持 WebDAV 的都行。</p>
+   <div class="lkb"><button class="btn ghost" data-lk="jgy">填坚果云的网址</button></div><form id="lkD"><input class="fin" id="dvU" placeholder="WebDAV 网址" value="${esc(c?.url||'')}" inputmode="url" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="WebDAV 网址"><input class="fin" id="dvN" placeholder="账号" value="${esc(c?.user||'')}" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="账号"><input class="fin" id="dvP" type="password" placeholder="${c?'密码（不改就空着）':'密码'}" autocomplete="off" aria-label="密码"><label class="lkck"><input type="checkbox" id="dvF"${c?.files===false?'':' checked'}><span>书的文件也传上去<small>只在 Wi-Fi 下自动传，每本只传一次。不勾就只同步进度和笔记</small></span></label><p class="hint2" id="dvS" role="status"></p><div class="lkb"><button class="btn">连接</button>${c?'<button class="btn ghost" type="button" data-lk="dvx">取消</button>':''}</div></form><p class="hint2">坚果云：在它的网页版「账户信息 › 安全选项 › 第三方应用管理」里添加一个应用密码，填那个，不是登录密码。账号和密码只存在这台手机里，不进备份。</p>`}
+  else{const gs=ghosts.filter(g=>String(g.asset?.id||'').startsWith('dav:')).length;h+=`<p class="lkres" role="status">${DV.msg?esc(DV.msg):DV.err?'没同步成：'+esc(DV.err):DV.at?'上次同步 '+esc(new Date(DV.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})):'还没同步过'}</p>${DV.full?`<p class="hint2">${esc(DV.full)}</p>`:''}<p class="hint2">${esc(c.url)} · ${esc(c.user)}${c.files===false?' · 只同步进度和笔记':''}</p><div class="lkb"><button class="btn" data-lk="now"${DV.run?' disabled':''}>${DV.run?'正在同步':'立即同步'}</button>${gs?`<button class="btn ghost" data-lk="all">取回另外 ${gs} 本</button>`:''}<button class="btn ghost" data-lk="edit">改设置</button><button class="btn ghost" data-lk="off">断开</button></div>`;
+   const gone=[...SY.remote.values()].filter(r=>r.key&&String(r.asset?.id||'').startsWith('dav:')&&ghostOff(r)&&!shelfMetas.some(m=>m.key===r.key)&&((r.tags||[]).includes('私密')?PRIV:1));
+   if(gone.length)h+=`<details class="lkgone"><summary>这台移出过、网盘里还有的 ${gone.length} 本</summary>${gone.slice(0,100).map(r=>`<div class="fr"><div><b>${esc(r.title)}</b><small>${esc(r.author||'')}</small></div><button class="ic" data-lk="back" data-k="${esc(r.key)}">取回</button></div>`).join('')}</details>`}
+  D.innerHTML=h;
+  $('#lkDev').innerHTML=`<h4>设备</h4><div class="fr"><div><b>${esc(devName())}</b><small>这台</small></div><button class="ic" data-lk="name">改名</button></div>`+[...PEERS.values()].sort((a,b)=>b.at-a.at).map(p=>`<div class="fr"><div><b>${esc(p.name)}</b><small>${Object.keys(p.books).length} 本书 · 记录更新于 ${esc(new Date(p.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}))}</small></div><button class="ic" data-lk="forget" data-d="${esc(p.dev)}">忘掉</button></div>`).join('')}}
+$('#linkp').addEventListener('click',async e=>{const b=e.target.closest('[data-lk]');if(!b)return;const k=b.dataset.lk;
+ if(k==='close')closePanels();else if(k==='open'){LJ.found=null;LJ.res='';lanOpen()}else if(k==='shut')lanShut();
+ else if(k==='find'){if(LJ.finding)return;LJ.finding=true;LJ.res='';renderLink('wifi');try{LJ.found=await NX({cmd:'lanFind',port:LPORT})||[]}catch(x){LJ.found=[]}LJ.finding=false;renderLink('wifi')}
+ else if(k==='join'){const f=LJ.found[+b.dataset.i],c=await askText(`输入「${f.name}」上显示的六位连接码`,'',false,7);if(c!=null)lanJoin(f.port&&f.port!==LPORT?f.ip+':'+f.port:f.ip,c.replace(/\D/g,''))}
+ else if(k==='run')lanRun($('#lkG')?.checked,$('#lkP')?.checked,$('#lkGX')?.checked,$('#lkPX')?.checked);else if(k==='bye'){LJ.tx.post('/api/done',{}).catch(()=>{});setTimeout(lanBye,wpWait());LJ.peer=null;LJ.want=[];LJ.give=[];LJ.wantX=[];LJ.giveX=[];LJ.res='';renderLink('wifi');renderShelf();setTimeout(delAsk,900)}else if(k==='stop'){IMP.stop=true;const l=$('#lkLog');if(l)l.textContent='正在停下…';IMP.cut&&IMP.cut()}
+ else if(k==='jgy'){$('#dvU').value='https://dav.jianguoyun.com/dav/';$('#dvN').focus()}else if(k==='edit'){DV.edit=true;renderLink()}else if(k==='dvx'){DV.edit=false;renderLink()}
+ else if(k==='now')davSync(true);else if(k==='all'){davAll()}else if(k==='back'){const r=SY.remote.get(b.dataset.k);if(r)davFetch(r)}
+ else if(k==='off'){if(await ask('断开网盘？这台设备不再同步，书和笔记都还在，网盘里的东西也不动。')){DV.stop=true;for(const x of ['dav','davSig','davSeen','davAt','up','davSid','davMiss'])jset(x,null);DV.at=0;DV.err=DV.full='';remoteBuild();renderShelf();renderLink();cloudLine()}}
+ else if(k==='name'){const n=await askText('给这台设备起个名字，好在别处认出来',devName(),false,20);if(n!=null){jset('devName',n.trim()||null);renderLink();synDirty(0)}}
+ else if(k==='forget'){const d=b.dataset.d,p=PEERS.get(d);if(p&&await ask(`忘掉「${p.name}」？它的读书时长不再算进来，已经合到这台的进度和笔记不受影响。那台还在用的话，下次同步会再出现。`)){PEERS.delete(d);await op('trans','readwrite',s=>s.delete('peer|'+d)).catch(()=>{});if(davOn())dav('DELETE','state-'+d+'.json').catch(()=>{});remoteBuild();await secsRedo();renderShelf();renderLink()}}});
+const wpWait=()=>XN.info?0:1200;
+$('#linkp').addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='lkF'){lanJoin($('#lkA').value,$('#lkC').value.replace(/\D/g,''));return}if(e.target.id!=='lkD')return;
+ const o=davCfg(),c={url:$('#dvU').value.trim(),user:$('#dvN').value.trim(),pass:$('#dvP').value,files:$('#dvF').checked},S_=t=>{const x=$('#dvS');if(x)x.textContent=t};if(!c.url||!c.user){S_('网址、账号、密码都要填');return}
+ if(!/^https?:\/\//i.test(c.url))c.url='https://'+c.url;let host='';try{host=new URL(c.url).hostname}catch(x){S_('网址不对');return}
+ /* 旧密码只沿用给同一个地方、同一个账号 */
+ if(!c.pass&&o&&o.user===c.user&&new URL(o.url).origin===new URL(c.url).origin)c.pass=o.pass;if(!c.pass){S_(o?'换了网址或账号，请重新填密码':'网址、账号、密码都要填');return}
+ if(/^http:/i.test(c.url)&&!/^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|localhost$)|\.local$/.test(host)&&!await ask('这个网址没有加密，密码会明着在网上传。确定要用吗？'))return;
+ S_('正在连接…');try{if(!await davList('',c))await davInit(c)}catch(x){S_('没连上：'+netWhy(x));return}
+ if(!o||o.url!==c.url||o.user!==c.user)for(const x of ['davSig','davSeen','up','davSid','davMiss'])jset(x,null);jset('dav',c);DV.edit=false;DV.err='';renderLink();toast('连上了');davSync(true)});
+/* 开机、切回来、打开书时取一次；切走时把自己的写上去 */
+async function initLink(){if(!SYN)return;for(const k of await op('trans','readonly',s=>s.getAllKeys())||[])if(String(k).startsWith('peer|')){const x=await trGet(k).catch(()=>null);if(x?.st?.dev&&x.st.dev!==DEV)PEERS.set(x.st.dev,x.st)}
+ if(LGNAT())try{XN.info=await NX({cmd:'xfInfo'});await NX({cmd:'lanStop'})}catch(e){XN.info=null}
+ remoteBuild();if(PEERS.size)await applyRemote();cloudLine();$('#bLink').hidden=false;renderLink();if(davOn())setTimeout(()=>davSync(),1500)}
+document.addEventListener('visibilitychange',()=>{if(!SYN)return;if(document.visibilityState==='hidden'){if(davOn()&&(!DV.run||DV.files)){clearTimeout(synT);davPush().catch(()=>{})}}else{if(M)BASE={id:M.id,posT:M.posT||0};if(LAN.on)lanOpen(true);if(davOn()&&Date.now()-DV.pull>20000)davSync();else setTimeout(delAsk,800)}});
+
 /* ---------- 查重：同一本书收了几份（不同格式、不同版本的文件），挑一份留下 ---------- */
 const DUP_FMT={epub:10,mobi:9,fb2:8,docx:7,html:6,md:6,txt:5,cbz:5,pdf:2};
 const DUP_FMTN={epub:'EPUB',mobi:'Kindle',fb2:'FB2',docx:'Word',html:'网页',md:'Markdown',txt:'TXT',cbz:'漫画',pdf:'PDF'};
@@ -4060,7 +4325,7 @@ async function dropDups(ids){if(!ids.length){toast('没有勾选要删的');retu
 $('#dups').addEventListener('click',e=>{const t=e.target;if(t.id==='dClose'){closePanels();return}
  if(t.id==='dAll'){dropDups([...$('#dBody').querySelectorAll('input:checked')].map(x=>x.dataset.id));return}
  if(t.dataset.dg!==undefined){dropDups([...t.closest('.dg').querySelectorAll('input:checked')].map(x=>x.dataset.id))}});
-document.addEventListener('click',e=>{if(e.target.id==='bCk'){SAMP?.mine?ckDisconnect():ckConnect();return}if(e.target.id==='bDup'){openPanel('#dups');renderDups();return}if(e.target.id==='bBackup')doBackup(false);else if(e.target.id==='bRestore')$('#file').click()});
+document.addEventListener('click',e=>{if(e.target.id==='bCk'){SAMP?.mine?ckDisconnect():ckConnect();return}if(e.target.id==='bDup'){openPanel('#dups');renderDups();return}if(e.target.id==='bLink'||e.target.id==='bLink2'){openLink();return}if(e.target.id==='bBackup')doBackup(false);else if(e.target.id==='bRestore')$('#file').click()});
 
 /* ---------- 翻页效果、读完时刻、想读、阅读目标、年度回顾（参照苹果「图书」） ---------- */
 function turnFx(dir){if(reduce||S.turn==='none'||!B)return;const v=(isV()?-1:1)*(dir||1);
@@ -4146,6 +4411,7 @@ window.shijuanInbox=async urls=>{try{if(!urls.length)return;window.__inbox=1;if(
  /* 读到一半页面被系统关掉（内存紧张、切走太久），回来直接接着读 */
  try{const o=JSON.parse(localStorage.getItem('shijuan.open')||'null');localStorage.removeItem('shijuan.open');if(o&&!window.__boot0&&!window.__inbox&&Date.now()-o.t<1800000&&!R.classList.contains('on')){const m=(await allMeta()).find(x=>x.id===o.id);if(m&&!window.__inbox&&!(m.tags||[]).includes('私密'))await openBook(m)}}catch(e){reportErr(e)}
  for(const f of [()=>setSync('local'),initSync,cloudLine,bkLine])try{f()}catch(e){reportErr(e)}
+ initLink().catch(reportErr);
  initDesk().then(bkLine).catch(reportErr);
  setTimeout(()=>fixFiles(),3000);
  /* 向系统申请长期保存：手机空间紧张时，不会自动清掉青灯里的书 */
